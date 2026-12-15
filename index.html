@@ -1,141 +1,329 @@
-<!doctype html> 
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A little birthday surprise</title>
-<meta name="description" content="A tiny interactive birthday surprise.">
-<meta name="theme-color" content="#f7efe3">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body data-theme="cream">
-<canvas id="confetti" aria-hidden="true"></canvas>
-<div class="stars" aria-hidden="true"></div>
-<div class="rays" aria-hidden="true"></div>
+/* ============ EDIT ME ============ */
+const CONFIG = {
+  name: "Buji",
+  date: "Birthday",
+  from: "Jeshu",
+  finalLine: "May this year bring you countless little reasons to smile, Buji.",
+  photos: [
+    { src: "photo1.jpg", caption: "memory 1", emoji: "🧸", track: "slideshow.mp3" },
+    { src: "photo2.jpg", caption: "memory 2", emoji: "🐰", track: "slideshow.mp3" },
+    { src: "photo3.jpg", caption: "memory 3", emoji: "🧸", track: "slideshow.mp3" },
+    { src: "photo4.jpg", caption: "memory 4", emoji: "🐰", track: "slideshow.mp3" },
+    { src: "photo5.jpg", caption: "memory 5", emoji: "🧸", track: "slideshow.mp3" },
+    { src: "photo6.jpg", caption: "memory 6", emoji: "🐰", track: "slideshow.mp3" },
+    { src: "photo7.jpg", caption: "memory 7", emoji: "🧸", track: "slideshow.mp3" },
+    { src: "photo8.jpg", caption: "memory 8", emoji: "🐰", track: "slideshow2.mp3" },
+    { src: "photo9.jpg", caption: "memory 9", emoji: "🧸", track: "slideshow2.mp3" },
+    { src: "photo10.jpg", caption: "memory 10", emoji: "🐰", track: "slideshow2.mp3" },
+    { src: "photo11.jpg", caption: "memory 11", emoji: "🧸", track: "slideshow2.mp3" },
+    { src: "photo12.jpg", caption: "memory 12", emoji: "🐰", track: "slideshow2.mp3" },
+    { src: "photo13.jpg", caption: "memory 13", emoji: "🧸", track: "slideshow2.mp3" },
+    { src: "photo14.jpg", caption: "memory 14", emoji: "🐰", track: "slideshow2.mp3" },
+    { src: "photo15.jpg", caption: "memory 15", emoji: "🧸", track: "slideshow2.mp3" }
+  ],
+  letter: [
+    "Happy birthday, Buji.",
+    "I wanted to make you something that felt a little like you — warm, a bit silly, and full of tiny surprises. So here it is: a small corner of the internet that exists only because you do.",
+    "Thank you for every late-night talk, every ridiculous inside joke, every time you showed up without being asked. You make ordinary days feel like something worth remembering.",
+    "This year, I hope you get the slow mornings, the loud laughs, the good news you've been waiting for, and at least one perfect slice of cake.",
+    "Whatever you wished for back there — I hope it finds you soon. And if it takes a little while, I'll be right here, cheering the loudest.",
+    "Happy birthday. Today is all yours."
+  ],
+  music: "slideshow.mp3"
+};
+/* ================================== */
 
-<button id="music" class="music" aria-label="Toggle music" hidden>♪</button>
+const q = new URLSearchParams(location.search);
+const name = (q.get("name") || CONFIG.name).slice(0, 30);
+const from = (q.get("from") || CONFIG.from).slice(0, 60);
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 
-<main id="app">
+document.title = `Happy Birthday, ${name}!`;
+$$("[data-name]").forEach(e => e.textContent = name);
+$("#dateChip").textContent = "🎂 " + (q.get("date") || CONFIG.date);
+$("#sign").textContent = "— " + from;
+$("#finalLine").textContent = CONFIG.finalLine;
+$("#letterBody").innerHTML = CONFIG.letter.map(() => `<p></p>`).join("");
+$$("#letterBody p").forEach((p, i) => p.textContent = CONFIG.letter[i]);
 
-  <!-- 1. Envelope -->
-  <section class="scene active" id="s-intro">
-    <p class="script">a little something ✦</p>
-    <h1>There's something <em>for you</em></h1>
-    <p class="sub">A tiny birthday surprise, made just for you.</p>
-    <div class="envelope" id="envelope">
-      <div class="card"><span class="script small">for</span><span class="script name big" data-name></span></div>
-      <div class="env-back"></div>
-      <div class="env-flap"></div>
-      <div class="env-front"></div>
-      <div class="seal">♥</div>
-    </div>
-    <span class="deco bear b1" aria-hidden="true">🧸</span>
-    <span class="deco bunny b2" aria-hidden="true">🐰</span>
-    <button class="btn" data-next>Open your surprise ✨</button>
-  </section>
+const sets = [
+  { label: "Photos 1–7 (slideshow.mp3)", track: "slideshow.mp3", items: CONFIG.photos.slice(0, 7) },
+  { label: "Photos 8–15 (slideshow2.mp3)", track: "slideshow2.mp3", items: CONFIG.photos.slice(7) }
+];
+let activeSet = 0;
 
-  <!-- 2. Dark room -->
-  <section class="scene" id="s-dark">
-    <p class="script gold">Shhh...</p>
-    <h2>The room is<br>waiting for you.</h2>
-    <p class="sub">Someone left the lights off on purpose.</p>
-    <button class="btn gold" data-next>Turn on the lights ✨</button>
-    <span class="deco sleepy" aria-hidden="true">🧸</span>
-  </section>
+function ensurePhotoControls() {
+  const memScene = $("#s-memories");
+  const polaroidsEl = $("#polaroids");
+  if (!memScene || !polaroidsEl || $("#photoSetSwitcher")) return;
 
-  <!-- 3. Greeting -->
-  <section class="scene" id="s-hello">
-    <div class="bunting" aria-hidden="true"></div>
-    <p class="script">look who's having a birthday...</p>
-    <h1>Happy Birthday,<br><em data-name></em> ✨</h1>
-    <p class="chip" id="dateChip"></p>
-    <div class="balloons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <span class="deco party" aria-hidden="true">🧸🎁</span>
-    <button class="btn" data-next>There's more 💌</button>
-  </section>
+  const switcher = document.createElement("div");
+  switcher.id = "photoSetSwitcher";
+  switcher.style.display = "flex";
+  switcher.style.gap = "8px";
+  switcher.style.flexWrap = "wrap";
+  switcher.style.justifyContent = "center";
 
-  <!-- 4. Cake -->
-  <section class="scene" id="s-cake">
-    <p class="script" id="cakeKicker">Cake time</p>
-    <h2 id="cakeTitle">Make the first cut ✨</h2>
-    <p class="sub" id="cakeSub">Swipe down across the cake, top to bottom.</p>
-    <button class="btn hide" id="wishBtn" data-next>Make a wish ✨</button>
-    <div class="cake-wrap" id="cakeWrap">
-      <svg id="cake" viewBox="0 0 240 230" aria-label="Birthday cake">
-        <defs>
-          <clipPath id="clipL"><rect x="-20" y="0" width="140" height="240"/></clipPath>
-          <clipPath id="clipR"><rect x="120" y="0" width="140" height="240"/></clipPath>
-          <g id="cakeArt">
-            <ellipse cx="120" cy="214" rx="105" ry="12" fill="#e9e4ee"/>
-            <ellipse cx="120" cy="208" rx="105" ry="12" fill="#f8f5fa"/>
-            <!-- bottom tier -->
-            <rect x="32" y="140" width="176" height="64" rx="10" fill="#f6dfe6"/>
-            <path d="M32 150 q11 16 22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 v-14 h-176z" fill="#ee6c9a"/>
-            <rect x="32" y="190" width="176" height="14" rx="7" fill="#ee6c9a"/>
-            <g fill="#fff"><circle cx="60" cy="172" r="3"/><circle cx="90" cy="176" r="3"/><circle cx="120" cy="172" r="3"/><circle cx="150" cy="176" r="3"/><circle cx="180" cy="172" r="3"/></g>
-            <!-- middle tier -->
-            <rect x="48" y="96" width="144" height="48" rx="9" fill="#fff6e6"/>
-            <path d="M48 104 q9 14 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 v-12 h-144z" fill="#b9a6e8"/>
-            <rect x="48" y="132" width="144" height="12" rx="6" fill="#b9a6e8"/>
-            <!-- top tier -->
-            <rect x="68" y="56" width="104" height="44" rx="9" fill="#fde0a8"/>
-            <path d="M68 64 q8 13 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 v-12 h-96z" fill="#f48aa8"/>
-            <g fill="#d6264f"><circle cx="90" cy="52" r="7"/><circle cx="150" cy="52" r="7"/></g>
-            <g stroke="#2f8f4e" stroke-width="2" fill="none" stroke-linecap="round"><path d="M90 45 q3 -7 8 -8"/><path d="M150 45 q3 -7 8 -8"/></g>
-            <!-- candles -->
-            <rect x="103" y="26" width="7" height="30" rx="2" fill="#ffd36b"/><rect x="103" y="34" width="7" height="4" fill="#ff8aa8"/><rect x="103" y="44" width="7" height="4" fill="#ff8aa8"/>
-            <rect x="130" y="26" width="7" height="30" rx="2" fill="#9ad0f5"/><rect x="130" y="34" width="7" height="4" fill="#fff"/><rect x="130" y="44" width="7" height="4" fill="#fff"/>
-            <g class="flame"><ellipse cx="106.5" cy="18" rx="5" ry="9" fill="#ffb02e"/><ellipse cx="106.5" cy="20" rx="2.6" ry="5" fill="#fff3b0"/></g>
-            <g class="flame f2"><ellipse cx="133.5" cy="18" rx="5" ry="9" fill="#ffb02e"/><ellipse cx="133.5" cy="20" rx="2.6" ry="5" fill="#fff3b0"/></g>
-          </g>
-        </defs>
-        <g id="halfL" clip-path="url(#clipL)"><use href="#cakeArt"/></g>
-        <g id="halfR" clip-path="url(#clipR)"><use href="#cakeArt"/></g>
-        <line id="cutLine" x1="120" y1="0" x2="120" y2="0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-      </svg>
-      <div class="hint-hand" id="hintHand" aria-hidden="true">👆</div>
-    </div>
-  </section>
+  sets.forEach((set, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn ghost";
+    btn.style.marginTop = "0";
+    btn.style.padding = "8px 14px";
+    btn.style.fontSize = ".85rem";
+    btn.textContent = set.label;
+    btn.addEventListener("click", () => renderPhotoSet(idx, true));
+    switcher.appendChild(btn);
+  });
 
-  <!-- 5. Wish -->
-  <section class="scene" id="s-wish">
-    <div class="wish-art" aria-hidden="true"><span class="w-bear">🧸</span><span class="w-cake">🎂</span><span class="glow"></span></div>
-    <h2 id="wishTitle">Close your eyes...</h2>
-    <p class="sub" id="wishSub">Make a little wish for the year ahead.</p>
-    <button class="btn" id="wishDone">I made my wish ✨</button>
-  </section>
+  memScene.insertBefore(switcher, polaroidsEl);
+}
 
-  <!-- 6. Memories -->
-  <section class="scene" id="s-memories">
-    <h2>Some moments are<br>worth keeping forever.</h2>
-    <p class="script sm">Here's to all the laughs, chaos, late-night talks and little moments.</p>
-    <div class="polaroids" id="polaroids"></div>
-    <button class="btn" data-next>Read your letter 💌</button>
-  </section>
+function renderPhotoSet(idx, switchTrack = false) {
+  activeSet = idx;
+  const currentSet = sets[idx];
+  const polaroidsEl = $("#polaroids");
+  if (!currentSet || !polaroidsEl) return;
 
-  <!-- 7. Letter -->
-  <section class="scene" id="s-letter">
-    <article class="paper">
-      <p class="script tiny">Hey, just for you</p>
-      <h2 class="to">For you, <em data-name></em></h2>
-      <div id="letterBody"></div>
-      <p class="sign script" id="sign"></p>
-    </article>
-    <button class="btn" data-next>One last thing 🎀</button>
-  </section>
+  polaroidsEl.innerHTML = currentSet.items
+    .map(() => `<div class="polaroid"><div class="ph"></div><span></span></div>`)
+    .join("");
 
-  <!-- 8. Finale -->
-  <section class="scene" id="s-final">
-    <span class="deco big-bear" aria-hidden="true">🧸🎈</span>
-    <h1 class="final">Happy Birthday,<br><em data-name></em>! 🎂</h1>
-    <p class="sub" id="finalLine"></p>
-    <button class="btn ghost" id="replay">Watch again ↺</button>
-  </section>
+  polaroidsEl.querySelectorAll(".polaroid").forEach((el, i) => {
+    const p = currentSet.items[i];
+    const ph = el.querySelector(".ph");
+    if (p.src) {
+      const im = new Image();
+      im.src = p.src;
+      im.alt = p.caption;
+      im.onerror = () => {
+        im.remove();
+        ph.textContent = p.emoji || "🧸";
+      };
+      ph.appendChild(im);
+    } else {
+      ph.textContent = p.emoji || "🧸";
+    }
+    el.querySelector("span").textContent = p.caption;
+  });
 
-</main>
-<script src="script.js"></script>
-</body>
-</html>
+  $$("#photoSetSwitcher button").forEach((b, i) => {
+    b.style.outline = i === idx ? "2px solid var(--rose)" : "none";
+  });
+
+  if (switchTrack && currentSet.track) {
+    playTrack(currentSet.track);
+  }
+}
+
+ensurePhotoControls();
+renderPhotoSet(0, false);
+
+/* ---------- scene engine ---------- */
+const order = ["intro", "dark", "hello", "cake", "wish", "memories", "letter", "final"];
+const themes = {
+  intro: "cream",
+  dark: "dark",
+  hello: "stripes",
+  cake: "cream",
+  wish: "cream",
+  memories: "cream",
+  letter: "paper",
+  final: "pink"
+};
+let current = 0;
+
+function go(i) {
+  $$(".scene").forEach(s => s.classList.remove("active"));
+  current = i;
+  const id = order[i];
+  $("#s-" + id).classList.add("active");
+  document.body.dataset.theme = themes[id];
+  if (id === "memories") {
+    renderPhotoSet(activeSet, true);
+  }
+  if (id === "final") {
+    burst(220);
+    setTimeout(() => burst(120), 900);
+  }
+  const l = $("#s-letter .paper");
+  if (l) l.scrollTop = 0;
+}
+document.body.dataset.theme = "cream";
+
+$$("[data-next]").forEach(b => b.addEventListener("click", () => {
+  const id = order[current];
+  if (id === "intro") {
+    $("#envelope").classList.add("open");
+    b.disabled = true;
+    setTimeout(() => { go(1); b.disabled = false; }, 1900);
+    startMusic();
+  } else if (id === "dark") {
+    document.body.dataset.theme = "lit";
+    b.disabled = true;
+    setTimeout(() => { go(2); b.disabled = false; }, 1500);
+  } else {
+    go(current + 1);
+  }
+}));
+
+/* ---------- cake cut ---------- */
+const wrap = $("#cakeWrap"), line = $("#cutLine"), svg = $("#cake");
+let dragging = false, startY = 0, cut = false;
+
+function svgY(e) {
+  const r = svg.getBoundingClientRect();
+  return (e.clientY - r.top) / r.height * 230;
+}
+
+wrap.addEventListener("pointerdown", e => {
+  if (cut) return;
+  dragging = true;
+  startY = svgY(e);
+  wrap.setPointerCapture(e.pointerId);
+  $("#hintHand").style.display = "none";
+});
+
+wrap.addEventListener("pointermove", e => {
+  if (!dragging || cut) return;
+  const y = Math.max(0, Math.min(225, svgY(e)));
+  if (y > startY) {
+    line.setAttribute("y1", startY);
+    line.setAttribute("y2", y);
+  }
+  if (startY < 90 && y > 190) doCut();
+});
+
+wrap.addEventListener("pointerup", () => {
+  dragging = false;
+  if (!cut) {
+    line.setAttribute("y2", line.getAttribute("y1"));
+  }
+});
+
+wrap.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") doCut();
+});
+wrap.tabIndex = 0;
+
+function doCut() {
+  if (cut) return;
+  cut = true;
+  dragging = false;
+  line.setAttribute("y1", 0);
+  line.setAttribute("y2", 225);
+  setTimeout(() => {
+    wrap.classList.add("cut", "done");
+    line.style.opacity = 0;
+  }, 150);
+  $("#cakeKicker").textContent = "Cake time 🎉";
+  $("#cakeTitle").textContent = "You did it!";
+  $("#cakeSub").textContent = "The first slice is always the sweetest one.";
+  $("#wishBtn").classList.remove("hide");
+  burst(70);
+}
+
+/* ---------- wish ---------- */
+$("#wishDone").addEventListener("click", function () {
+  if (this.dataset.done) {
+    go(current + 1);
+    return;
+  }
+  this.dataset.done = 1;
+  $("#s-wish").classList.add("sent");
+  $("#wishTitle").textContent = "Your wish is on its way ✨";
+  $("#wishSub").textContent = "Somewhere, a tiny star just said yes.";
+  this.textContent = "Continue 💫";
+  burst(160);
+});
+
+$("#replay").addEventListener("click", () => location.reload());
+
+/* ---------- confetti ---------- */
+const cv = $("#confetti"), ctx = cv.getContext("2d");
+let parts = [], raf = 0;
+
+function resize() {
+  const d = devicePixelRatio || 1;
+  cv.width = innerWidth * d;
+  cv.height = innerHeight * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener("resize", resize);
+resize();
+
+const colors = ["#ff7aa2", "#ffd36b", "#b9a6e8", "#7fd6c2", "#ff9f68", "#fff"];
+
+function burst(n) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  for (let i = 0; i < n; i++) {
+    parts.push({
+      x: innerWidth / 2 + (Math.random() - .5) * 120,
+      y: innerHeight * .45,
+      vx: (Math.random() - .5) * 14,
+      vy: -Math.random() * 14 - 3,
+      s: 5 + Math.random() * 6,
+      r: Math.random() * 6,
+      vr: (Math.random() - .5) * .4,
+      c: colors[i % colors.length],
+      life: 0
+    });
+  }
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+
+function tick() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.y < innerHeight + 20 && p.life < 260);
+  for (const p of parts) {
+    p.vy += .32;
+    p.vx *= .99;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.r += p.vr;
+    p.life++;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.r);
+    ctx.fillStyle = p.c;
+    ctx.globalAlpha = Math.min(1, (260 - p.life) / 60);
+    ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+    ctx.restore();
+  }
+  raf = parts.length ? requestAnimationFrame(tick) : 0;
+}
+
+/* ---------- optional music ---------- */
+let audio;
+let currentTrack = "";
+
+function playTrack(src) {
+  if (!src) return;
+  const btn = $("#music");
+  btn.hidden = false;
+
+  if (!audio) {
+    audio = new Audio(src);
+    audio.loop = true;
+    audio.volume = .5;
+    currentTrack = src;
+    btn.onclick = () => {
+      audio.paused ? audio.play().catch(() => {}) : audio.pause();
+      btn.style.opacity = audio.paused ? .5 : 1;
+    };
+  } else if (currentTrack !== src) {
+    audio.pause();
+    audio.src = src;
+    audio.load();
+    currentTrack = src;
+  }
+
+  audio.play().catch(() => {});
+  btn.style.opacity = 1;
+}
+
+function startMusic() {
+  const initialTrack = sets[activeSet]?.track || CONFIG.music;
+  playTrack(initialTrack);
+}
