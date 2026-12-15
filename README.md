@@ -1,8 +1,10 @@
 # Royal birthday page 👑
 
+Colors: royal velvet, imperial violet, sapphire, ruby and royal gold. Change them in style.css (:root) and the Tailwind palette in index.html.
+
 A single-file page (`index.html`) for GitHub Pages. Tailwind and Google Fonts load from their CDNs, so there is no build step.
 
-`style.css` adds the gold foil headings, frames and button glow. `script.js` adds gold dust, pointer sparkles, fireworks on button taps, ornate gold frames around photos (with a 3D tilt on hover), bokeh light, a Share button, and floating cute emojis. Both are linked from `index.html`; upload them with it.
+`style.css` adds the gold foil headings, frames and button glow. `script.js` adds gold dust, pointer sparkles, fireworks on button taps, ornate gold frames around photos (with a 3D tilt on hover), bokeh light, a Share button, floating cute emojis, and a cream cover-letter style with two teddy bears (party-hat and sleepy) on the letter. Both are linked from `index.html`; upload them with it.
 
 ## Files the page expects (put them in the same folder as index.html)
 
