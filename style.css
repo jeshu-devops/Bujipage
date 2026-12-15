@@ -1,0 +1,302 @@
+/* ===== Royal polish (loads after Tailwind) ===== */
+:root {
+  --gold-1: #fff4c9;
+  --gold-2: #e9b949;
+  --gold-3: #9a6b14;
+  --navy: #08040f;
+  --navy-2: #1e0b5c;
+  --gold-glow: rgba(233, 185, 73, 0.5);
+}
+
+::selection { background: var(--gold-2); color: var(--navy); }
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(233, 185, 73, 0.16), transparent 55%),
+    radial-gradient(ellipse at 50% 110%, rgba(109, 40, 217, 0.45), transparent 60%),
+    linear-gradient(180deg, #08040f 0%, #160a33 100%) !important;
+  background-attachment: fixed;
+}
+
+/* Gold foil headings */
+h1.font-serif,
+h2.font-serif,
+h1.font-script {
+  background-image: linear-gradient(100deg, var(--gold-3) 0%, var(--gold-2) 35%, var(--gold-1) 50%, var(--gold-2) 65%, var(--gold-3) 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(245, 196, 81, 0.22));
+  animation: foil 6s linear infinite;
+}
+@keyframes foil { to { background-position: 220% center; } }
+
+/* Gold hairline frame on the main cards */
+.rounded-3xl,
+.rounded-2xl {
+  box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.22), 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* Buttons: gold glow on hover and a soft press */
+button {
+  transition: box-shadow 0.3s ease, transform 0.2s ease, filter 0.3s ease;
+}
+button:hover {
+  box-shadow: 0 0 22px var(--gold-glow);
+}
+button:active {
+  transform: scale(0.97);
+}
+
+/* Links and focus rings in gold */
+a { color: var(--gold-2); }
+:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 3px;
+}
+
+/* Sparkle overlay created by script.js */
+#royal-sparkles {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Gentle fade-in once the page is ready */
+body.royal-ready main,
+body.royal-ready .stage {
+  animation: royal-in 0.9s ease both;
+}
+@keyframes royal-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  #royal-sparkles { display: none; }
+}
+
+/* ===== Round 2: damask wallpaper, ornate gold frames, bokeh, share ===== */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 8c6 10 16 14 24 10-6 8-6 18 0 26-8-4-18 0-24 10-6-10-16-14-24-10 6-8 6-18 0-26 8 4 18 0 24-10z' fill='%23f5c451'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Ornate gold frame around photos (added by script.js) */
+.royal-frame {
+  position: relative;
+  display: inline-block;
+  padding: 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ffe9a3 0%, #f5c451 22%, #8a5a12 48%, #ffe9a3 62%, #b7791f 85%, #f5c451 100%);
+  box-shadow:
+    inset 0 0 0 2px #5c3a0c,
+    inset 0 0 0 4px #ffe9a3,
+    0 16px 34px rgba(0, 0, 0, 0.6),
+    0 0 26px rgba(245, 196, 81, 0.25);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+.royal-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.royal-frame:hover {
+  box-shadow:
+    inset 0 0 0 2px #5c3a0c,
+    inset 0 0 0 4px #ffe9a3,
+    0 20px 40px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(245, 196, 81, 0.55);
+}
+
+/* Bokeh light orbs drifting in the background */
+.royal-bokeh {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle, rgba(255, 220, 130, 0.55), rgba(245, 196, 81, 0.12) 60%, transparent 70%);
+  filter: blur(2px);
+  animation: bokeh-float 14s ease-in-out infinite alternate;
+}
+@keyframes bokeh-float {
+  from { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  to   { transform: translate(18px, -26px) scale(1.15); opacity: 0.9; }
+}
+
+/* Share button (top-left, gold pill) */
+#royal-share {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 9999;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 196, 81, 0.6);
+  background: rgba(11, 11, 18, 0.7);
+  color: var(--gold-1, #fff3c4);
+  font: 600 0.8rem/1 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+#royal-share:hover { box-shadow: 0 0 20px var(--gold-glow); }
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-bokeh { animation: none; }
+  .royal-frame { transition: none; }
+}
+
+/* ===== Floating cute emojis (added by script.js) ===== */
+.royal-emoji {
+  position: fixed;
+  bottom: -40px;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 1.3rem;
+  opacity: 0;
+  animation-name: emoji-rise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes emoji-rise {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.85; }
+  50%  { transform: translate(14px, -50vh) rotate(12deg); }
+  90%  { opacity: 0.85; }
+  100% { transform: translate(-10px, -110vh) rotate(-10deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-emoji { animation: none !important; }
+}
+
+/* ===== Cover letter (cream paper) and teddy bears inside it (added by script.js) ===== */
+.royal-paper {
+  position: relative;
+  background-color: #fffaf0 !important;
+  background-image: repeating-linear-gradient(transparent 0 27px, #e8d9be80 27px 28px) !important;
+  color: #2a1458 !important;
+  border: 2px solid #e9b949 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5) !important;
+  padding: 26px 22px 22px !important;
+}
+.royal-paper::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 74px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(233, 185, 73, 0.75);
+  border-radius: 3px;
+}
+.royal-paper #letter-greeting {
+  color: #a3123e !important;
+  font-family: 'Great Vibes', cursive;
+}
+.royal-paper #letter-body,
+.royal-paper #letter-body p {
+  color: #2a1458 !important;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+.royal-paper #letter-body::first-letter {
+  float: left;
+  font-size: 2.6em;
+  line-height: 0.9;
+  color: #a3123e;
+  font-weight: 700;
+  margin: 0.05em 0.08em 0 0;
+}
+.royal-paper #letter-signoff {
+  color: #6d28d9 !important;
+  font-family: 'Great Vibes', cursive;
+}
+
+.royal-bear {
+  float: right;
+  width: 84px;
+  height: 84px;
+  margin: -4px -6px 6px 10px;
+  cursor: pointer;
+  animation: bear-bob 3.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.royal-bear.sleepy {
+  float: left;
+  margin: 4px 10px 6px -6px;
+  width: 76px;
+  height: 76px;
+  animation-delay: -1.7s;
+}
+.royal-bear svg { width: 100%; height: 100%; display: block; }
+.royal-bear.wiggle { animation: bear-wiggle 0.6s ease; }
+
+@keyframes bear-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-5px) rotate(2deg); }
+}
+@keyframes bear-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-9deg) scale(1.06); }
+  75%      { transform: rotate(9deg) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-bear { animation: none !important; }
+}
+
+/* Letter text: the page writes each paragraph with white text classes, so force dark ink */
+.royal-paper #letter-body p {
+  margin-top: 0.75rem !important;
+  min-height: 1.25rem;
+}
+
+/* ===== Cute trio: sitting cat and hugging teddy (in the page flow, added by script.js) ===== */
+.royal-trio {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 8px auto 6px;
+  width: 100%;
+  max-width: 320px;
+}
+.royal-trio svg {
+  width: 110px;
+  height: 110px;
+  display: block;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+  animation: trio-bob 3.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.royal-trio svg:nth-child(2) { animation-delay: -1.8s; }
+@keyframes trio-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .royal-trio svg { animation: none !important; }
+}
