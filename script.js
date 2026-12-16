@@ -207,10 +207,19 @@
   /* ---------- 8. Picture friends: PNG teddy and bunny cut-outs from /images ---------- */
   function picImg(file, cls, alt) {
     var im = document.createElement("img");
-    im.src = "images/" + file;
+    im.src = file; // pictures sit next to index.html in the repo
     im.alt = alt;
     im.className = "royal-pic " + (cls || "");
     im.decoding = "async";
+    // If the image file is missing on the site, show a cute emoji instead of a broken icon
+    im.onerror = function () {
+      var fb = document.createElement("span");
+      fb.className = "royal-pic-fallback " + (cls || "");
+      fb.setAttribute("role", "img");
+      fb.setAttribute("aria-label", alt);
+      fb.textContent = file.indexOf("bunny") === 0 ? "🐰" : "🧸";
+      if (im.parentNode) im.parentNode.replaceChild(fb, im);
+    };
     return im;
   }
 
