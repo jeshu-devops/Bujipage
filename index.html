@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Video</title>
+<style>
+  :root { --bg:#fafafa; --fg:#111; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111; --fg:#f2f2f2; } }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; background:var(--bg); color:var(--fg); font-family:system-ui,sans-serif; padding:16px; box-sizing:border-box; }
+  video { max-height:85vh; max-width:100%; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+  <video controls playsinline preload="metadata" poster="poster.jpg">
+    <source src="video.mp4" type="video/mp4">
+    Your browser doesn't support video. <a href="video.mp4">Download it</a>.
+  </video>
+</body>
+</html>
