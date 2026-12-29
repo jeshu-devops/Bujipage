@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Buji 2027 — Neon New Year Experience</title>
+  <title>Buji 2027 — Blue Neon New Year Experience</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,12 +19,12 @@
           },
           colors: {
             neon: {
-              purple: '#a855f7',
-              violet: '#7c3aed',
-              pink: '#ec4899',
+              blue: '#3b82f6',
+              royal: '#1d4ed8',
+              sky: '#38bdf8',
               cyan: '#22d3ee',
-              dark: '#090512',
-              card: '#140b24',
+              dark: '#040914',
+              card: '#08142b',
             },
           },
         },
@@ -34,19 +34,19 @@
   <style>
     :root { color-scheme: dark; }
     body {
-      background: radial-gradient(circle at 20% 10%, #241046 0%, #0b0617 48%, #06030d 100%);
-      color: #f5f3ff;
+      background: radial-gradient(circle at 20% 10%, #0b2a5b 0%, #050f24 48%, #02060f 100%);
+      color: #f0f9ff;
       overflow-x: hidden;
     }
     .neon-border {
-      border: 1px solid rgba(192, 132, 252, 0.28);
-      box-shadow: 0 0 28px rgba(139, 92, 246, 0.16), inset 0 0 18px rgba(168, 85, 247, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.18), inset 0 0 18px rgba(59, 130, 246, 0.12);
     }
     .neon-text {
-      text-shadow: 0 0 18px rgba(217, 70, 239, 0.65), 0 0 38px rgba(139, 92, 246, 0.45);
+      text-shadow: 0 0 18px rgba(34, 211, 238, 0.7), 0 0 38px rgba(59, 130, 246, 0.55);
     }
     .curtain-panel {
-      background: repeating-linear-gradient(90deg, #2b0d4b 0px, #4c1d95 14px, #24093d 28px);
+      background: repeating-linear-gradient(90deg, #061838 0px, #1e3a8a 14px, #041028 28px);
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .curtain-open-left { transform: translateX(-100%); }
@@ -71,26 +71,26 @@
     .bottle-pour { animation: pourTilt 2.4s ease-in-out forwards; }
     .grid-floor {
       background-image:
-        linear-gradient(to right, rgba(168, 85, 247, 0.22) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(236, 72, 153, 0.18) 1px, transparent 1px);
+        linear-gradient(to right, rgba(56, 189, 248, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.22) 1px, transparent 1px);
       background-size: 36px 36px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-fuchsia-500/40 selection:text-white">
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#090512]/80 border-b border-purple-500/20">
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500/40 selection:text-white">
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#040914]/80 border-b border-cyan-500/20">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-col gap-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-violet-700 text-white font-bold shadow-lg shadow-purple-600/30">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-blue-700 text-white font-bold shadow-lg shadow-blue-600/30">
             27
           </span>
           <div class="truncate">
             <h1 id="headerTitle" class="text-sm sm:text-base font-bold tracking-tight text-white truncate">
               Buji’s 2027 Midnight Experience
             </h1>
-            <p id="headerSubtitle" class="text-[11px] sm:text-xs text-purple-300/80 truncate">
-              7-step neon party, 2026 memory vault &amp; live studio
+            <p id="headerSubtitle" class="text-[11px] sm:text-xs text-sky-300/80 truncate">
+              7-step blue neon party, 2026 memory vault &amp; live studio
             </p>
           </div>
         </div>
@@ -99,7 +99,7 @@
           <button
             id="quickAudioBtn"
             type="button"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-950/80 hover:bg-purple-800/70 border border-purple-400/30 text-purple-100 transition flex items-center gap-1.5"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-950/80 hover:bg-blue-800/70 border border-sky-400/30 text-sky-100 transition flex items-center gap-1.5"
             aria-label="Toggle music"
           >
             <span id="quickAudioIcon">▶</span>
@@ -108,7 +108,7 @@
           <button
             id="jumpStudioBtn"
             type="button"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-fuchsia-600 to-violet-600 hover:from-fuchsia-500 hover:to-violet-500 text-white shadow-md shadow-fuchsia-600/25 transition"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-md shadow-cyan-500/25 transition"
           >
             Studio
           </button>
@@ -121,31 +121,31 @@
     </div>
   </header>
 
-  <div id="toastBanner" class="fixed bottom-20 right-4 z-50 hidden max-w-sm rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium bg-[#1b0d33]/95 border border-fuchsia-400/40 text-purple-100 shadow-2xl backdrop-blur-md"></div>
+  <div id="toastBanner" class="fixed bottom-20 right-4 z-50 hidden max-w-sm rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium bg-[#081a38]/95 border border-cyan-400/45 text-sky-100 shadow-2xl backdrop-blur-md"></div>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
-    <section id="stageContainer" class="neon-border rounded-3xl bg-[#110820]/85 backdrop-blur-xl overflow-hidden relative min-h-[540px] flex flex-col"></section>
+    <section id="stageContainer" class="neon-border rounded-3xl bg-[#071226]/85 backdrop-blur-xl overflow-hidden relative min-h-[540px] flex flex-col"></section>
   </main>
 
-  <footer class="sticky bottom-0 z-30 backdrop-blur-xl bg-[#090512]/85 border-t border-purple-500/20">
+  <footer class="sticky bottom-0 z-30 backdrop-blur-xl bg-[#040914]/85 border-t border-cyan-500/20">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
       <button
         id="prevStepBtn"
         type="button"
-        class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-purple-950/70 hover:bg-purple-900/80 disabled:opacity-40 disabled:pointer-events-none border border-purple-400/25 text-purple-100 transition"
+        class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-950/70 hover:bg-blue-900/80 disabled:opacity-40 disabled:pointer-events-none border border-sky-400/25 text-sky-100 transition"
       >
         ← Back
       </button>
 
       <div class="text-center">
-        <span id="stepCounterText" class="text-xs sm:text-sm font-semibold text-purple-200">Step 1 of 7</span>
-        <p class="text-[11px] text-purple-400 hidden sm:block">Tip: Use Left / Right arrow keys to move</p>
+        <span id="stepCounterText" class="text-xs sm:text-sm font-semibold text-sky-200">Step 1 of 7</span>
+        <p class="text-[11px] text-sky-400 hidden sm:block">Tip: Use Left / Right arrow keys to move</p>
       </div>
 
       <button
         id="nextStepBtn"
         type="button"
-        class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-fuchsia-600 via-purple-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-white shadow-lg shadow-purple-700/30 transition"
+        class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-white shadow-lg shadow-blue-700/30 transition"
       >
         Next →
       </button>
@@ -153,19 +153,19 @@
   </footer>
 
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div class="neon-border rounded-3xl bg-[#140a26] max-w-2xl w-full overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-purple-500/20">
+    <div class="neon-border rounded-3xl bg-[#08152e] max-w-2xl w-full overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-cyan-500/20">
         <div>
           <h3 id="lightboxTitle" class="font-bold text-white text-base"></h3>
-          <p id="lightboxMeta" class="text-xs text-purple-300"></p>
+          <p id="lightboxMeta" class="text-xs text-sky-300"></p>
         </div>
-        <button id="closeLightboxBtn" type="button" class="px-3 py-1.5 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-xs font-semibold text-white">
+        <button id="closeLightboxBtn" type="button" class="px-3 py-1.5 rounded-xl bg-blue-900/70 hover:bg-blue-800 text-xs font-semibold text-white">
           Close ✕
         </button>
       </div>
       <div id="lightboxMedia" class="bg-black flex items-center justify-center max-h-[62vh] overflow-hidden"></div>
       <div class="p-5 space-y-2">
-        <p id="lightboxCaption" class="text-sm text-purple-100 leading-relaxed"></p>
+        <p id="lightboxCaption" class="text-sm text-sky-100 leading-relaxed"></p>
       </div>
     </div>
   </div>
@@ -218,7 +218,7 @@
       recipient: 'Buji',
       sender: 'Yours Always',
       partyDate: '31 · 12 · 2026 · MIDNIGHT',
-      location: 'Rooftop Neon Lounge',
+      location: 'Rooftop Blue Neon Lounge',
       dressCode: 'Sparkles & Party Hats',
       partyNote: 'Every day of 2026 felt brighter with you around. Tonight is our private VIP countdown into 2027.',
       curtainOpen: false,
@@ -231,7 +231,7 @@
       vaultFilter: 'ALL',
       memories: createDefaultMemories(),
       letterText:
-        'Dear Buji,\n\nI planned a whole neon party just to have you to myself at midnight — the first dance, the 2026 memory vault, the first glass, and the best seat for the fireworks.\n\nThank you for every laugh, every chaotic plan, and every quiet moment that made 2026 unforgettable. May 2027 treat you with main-character energy, soft mornings, and big wins.',
+        'Dear Buji,\n\nI planned a whole blue neon party just to have you to myself at midnight — the first dance, the 2026 memory vault, the first glass, and the best seat for the fireworks.\n\nThank you for every laugh, every chaotic plan, and every quiet moment that made 2026 unforgettable. May 2027 treat you with main-character energy, soft mornings, and big wins.',
       letterPhotos: [],
       toastStage: 'idle',
       toastCount: 3,
@@ -362,7 +362,7 @@
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const particles = [];
-      const colors = ['#f472b6', '#c084fc', '#38bdf8', '#facc15', '#a855f7', '#fb7185'];
+      const colors = ['#22d3ee', '#38bdf8', '#60a5fa', '#3b82f6', '#818cf8', '#e0f2fe'];
 
       function resize() {
         const rect = canvas.parentElement.getBoundingClientRect();
@@ -395,7 +395,7 @@
 
       let tick = 0;
       function loop() {
-        ctx.fillStyle = 'rgba(11, 5, 23, 0.22)';
+        ctx.fillStyle = 'rgba(4, 11, 26, 0.22)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         if (state.fireworksActive && tick % 46 === 0) {
@@ -435,10 +435,10 @@
             data-step="${step.id}"
             class="step-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
               active
-                ? 'bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-md shadow-fuchsia-600/30'
+                ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/30'
                 : done
-                  ? 'bg-purple-900/50 text-purple-200 border border-purple-500/30 hover:bg-purple-800/60'
-                  : 'bg-purple-950/50 text-purple-400 border border-purple-500/15 hover:text-purple-200'
+                  ? 'bg-blue-900/50 text-sky-200 border border-sky-500/30 hover:bg-blue-800/60'
+                  : 'bg-blue-950/50 text-sky-400 border border-sky-500/15 hover:text-sky-200'
             }"
           >
             <span>${step.short}</span>
@@ -482,35 +482,35 @@
       const open = state.curtainOpen;
       return `
         <div class="relative flex-1 flex items-center justify-center p-6 sm:p-12 overflow-hidden">
-          <div class="pointer-events-none absolute inset-y-0 left-0 w-1/2 z-20 curtain-panel border-r border-fuchsia-400/30 ${open ? 'curtain-open-left' : ''}"></div>
-          <div class="pointer-events-none absolute inset-y-0 right-0 w-1/2 z-20 curtain-panel border-l border-fuchsia-400/30 ${open ? 'curtain-open-right' : ''}"></div>
-          <div class="relative z-10 max-w-xl w-full text-center space-y-6 rounded-3xl p-7 sm:p-10 bg-[#190b30]/90 border border-fuchsia-400/30 shadow-2xl">
-            <p class="text-xs uppercase tracking-[0.28em] text-fuchsia-300 font-semibold">VIP Neon Access</p>
-            <div class="text-5xl sm:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-purple-400 bg-clip-text text-transparent neon-text">2027</div>
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-1/2 z-20 curtain-panel border-r border-cyan-400/35 ${open ? 'curtain-open-left' : ''}"></div>
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-1/2 z-20 curtain-panel border-l border-cyan-400/35 ${open ? 'curtain-open-right' : ''}"></div>
+          <div class="relative z-10 max-w-xl w-full text-center space-y-6 rounded-3xl p-7 sm:p-10 bg-[#0a1a38]/90 border border-cyan-400/35 shadow-2xl">
+            <p class="text-xs uppercase tracking-[0.28em] text-cyan-300 font-semibold">VIP Blue Neon Access</p>
+            <div class="text-5xl sm:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 bg-clip-text text-transparent neon-text">2027</div>
             <div class="space-y-2">
               <h2 class="text-2xl sm:text-3xl font-bold text-white">You’re Invited, ${escapeHtml(state.recipient)}!</h2>
-              <p class="text-sm sm:text-base text-purple-200/90 leading-relaxed">${escapeHtml(state.partyNote)}</p>
+              <p class="text-sm sm:text-base text-sky-200/90 leading-relaxed">${escapeHtml(state.partyNote)}</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-              <div class="rounded-2xl bg-purple-950/70 border border-purple-400/20 p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-purple-400">When</p>
+              <div class="rounded-2xl bg-blue-950/70 border border-sky-400/20 p-3.5">
+                <p class="text-[10px] uppercase tracking-wider text-sky-400">When</p>
                 <p class="text-xs sm:text-sm font-semibold text-white mt-0.5">${escapeHtml(state.partyDate)}</p>
               </div>
-              <div class="rounded-2xl bg-purple-950/70 border border-purple-400/20 p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-purple-400">Where</p>
+              <div class="rounded-2xl bg-blue-950/70 border border-sky-400/20 p-3.5">
+                <p class="text-[10px] uppercase tracking-wider text-sky-400">Where</p>
                 <p class="text-xs sm:text-sm font-semibold text-white mt-0.5">${escapeHtml(state.location)}</p>
               </div>
-              <div class="rounded-2xl bg-purple-950/70 border border-purple-400/20 p-3.5">
-                <p class="text-[10px] uppercase tracking-wider text-purple-400">Dress Code</p>
+              <div class="rounded-2xl bg-blue-950/70 border border-sky-400/20 p-3.5">
+                <p class="text-[10px] uppercase tracking-wider text-sky-400">Dress Code</p>
                 <p class="text-xs sm:text-sm font-semibold text-white mt-0.5">${escapeHtml(state.dressCode)}</p>
               </div>
             </div>
-            <p class="text-xs text-purple-300">Host: <span class="font-script text-base text-fuchsia-300 ml-1">${escapeHtml(state.sender)}</span></p>
+            <p class="text-xs text-sky-300">Host: <span class="font-script text-base text-cyan-300 ml-1">${escapeHtml(state.sender)}</span></p>
             <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <button id="toggleCurtainBtn" type="button" class="px-6 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-fuchsia-600 to-violet-600 hover:from-fuchsia-500 hover:to-violet-500 text-white shadow-lg shadow-fuchsia-600/30 transition">
+              <button id="toggleCurtainBtn" type="button" class="px-6 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/30 transition">
                 ${open ? 'Close Velvet Curtain' : 'Pull Back Curtain & Enter'}
               </button>
-              <button id="enterDanceBtn" type="button" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-purple-950/80 hover:bg-purple-900 border border-purple-400/30 text-purple-100 transition">
+              <button id="enterDanceBtn" type="button" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-blue-950/80 hover:bg-blue-900 border border-sky-400/30 text-sky-100 transition">
                 Go to Dance Floor →
               </button>
             </div>
@@ -529,35 +529,35 @@
       return `
         <div class="flex-1 flex flex-col justify-between p-5 sm:p-8 relative overflow-hidden">
           <div class="text-center space-y-1 z-10">
-            <span class="text-[11px] uppercase tracking-[0.25em] text-fuchsia-300 font-semibold">One Floor · Two Party Hats</span>
+            <span class="text-[11px] uppercase tracking-[0.25em] text-cyan-300 font-semibold">One Floor · Two Party Hats</span>
             <h2 class="text-2xl sm:text-4xl font-bold text-white neon-text">I saved you the first dance, ${escapeHtml(state.recipient)}.</h2>
-            <p class="font-script text-2xl sm:text-3xl text-fuchsia-300 pt-1">${escapeHtml(state.sender)} &amp; ${escapeHtml(state.recipient)}</p>
+            <p class="font-script text-2xl sm:text-3xl text-cyan-300 pt-1">${escapeHtml(state.sender)} &amp; ${escapeHtml(state.recipient)}</p>
           </div>
           <div class="relative my-8 flex items-end justify-center gap-8 sm:gap-16 z-10">
             <div class="flex flex-col items-center avatar-dance-a ${pausedClass}">
-              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 border-4 border-fuchsia-400 flex items-center justify-center text-4xl sm:text-5xl shadow-xl shadow-fuchsia-500/30 relative">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-sky-300 to-blue-600 border-4 border-cyan-300 flex items-center justify-center text-4xl sm:text-5xl shadow-xl shadow-cyan-500/30 relative">
                 <span class="absolute -top-6 text-3xl -rotate-12">🎉</span>😎
               </div>
-              <span class="mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/90 border border-purple-400/30 text-purple-100">${escapeHtml(state.sender)}</span>
+              <span class="mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-950/90 border border-sky-400/30 text-sky-100">${escapeHtml(state.sender)}</span>
             </div>
             <div class="flex flex-col items-center avatar-dance-b ${pausedClass}">
-              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-pink-400 to-violet-600 border-4 border-cyan-300 flex items-center justify-center text-4xl sm:text-5xl shadow-xl shadow-cyan-400/30 relative">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-cyan-400 to-indigo-600 border-4 border-sky-300 flex items-center justify-center text-4xl sm:text-5xl shadow-xl shadow-blue-400/30 relative">
                 <span class="absolute -top-6 text-3xl rotate-12">🥳</span>✨
               </div>
-              <span class="mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/90 border border-cyan-300/30 text-cyan-100">${escapeHtml(state.recipient)}</span>
+              <span class="mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-950/90 border border-cyan-300/30 text-cyan-100">${escapeHtml(state.recipient)}</span>
             </div>
           </div>
-          <div class="h-24 -mx-5 sm:-mx-8 -mb-5 sm:-mb-8 grid-floor border-t border-fuchsia-500/30 opacity-80"></div>
-          <div class="relative z-10 mt-6 rounded-2xl bg-[#190c30]/90 border border-purple-400/25 p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="h-24 -mx-5 sm:-mx-8 -mb-5 sm:-mb-8 grid-floor border-t border-cyan-500/30 opacity-80"></div>
+          <div class="relative z-10 mt-6 rounded-2xl bg-[#0a1a38]/90 border border-sky-400/25 p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             <div class="flex flex-wrap items-center gap-2.5">
-              <button id="toggleDanceBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-fuchsia-600 hover:bg-fuchsia-500 text-white transition">${state.dancing ? 'Pause Dance' : 'Resume Dance'}</button>
-              <button id="danceAudioBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-900/80 hover:bg-purple-800 border border-purple-400/30 text-purple-100 transition">${state.audioPlaying ? 'Stop Music' : 'Play Music'}</button>
+              <button id="toggleDanceBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">${state.dancing ? 'Pause Dance' : 'Resume Dance'}</button>
+              <button id="danceAudioBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-900/80 hover:bg-blue-800 border border-sky-400/30 text-sky-100 transition">${state.audioPlaying ? 'Stop Music' : 'Play Music'}</button>
               <label class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-950/90 hover:bg-indigo-900 border border-cyan-400/30 text-cyan-200 cursor-pointer transition">
                 Upload MP3
                 <input id="danceMp3Input" type="file" accept="audio/*" class="hidden" />
               </label>
             </div>
-            <div class="text-xs text-purple-300">
+            <div class="text-xs text-sky-300">
               Track: <span class="font-semibold text-white">${state.audioMode === 'uploaded' && state.uploadedAudioName ? escapeHtml(state.uploadedAudioName) : 'song.mp3 / Synth'}</span>
             </div>
           </div>
@@ -592,14 +592,14 @@
         <div class="p-5 sm:p-8 space-y-6">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <p class="text-xs uppercase tracking-[0.22em] text-fuchsia-300 font-semibold">The Photo Booth · 12 Months</p>
+              <p class="text-xs uppercase tracking-[0.22em] text-cyan-300 font-semibold">The Photo Booth · 12 Months</p>
               <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Whole-Year 2026 Memory Vault</h2>
-              <p class="text-xs sm:text-sm text-purple-300 mt-1">${mediaCount} of 12 months have custom uploads. Unset slots auto-check <code>photo1.png</code>–<code>photo12.png</code> (and <code>.jpg</code>) on GitHub Pages.</p>
+              <p class="text-xs sm:text-sm text-sky-300 mt-1">${mediaCount} of 12 months have custom uploads. Unset slots auto-check <code>photo1.png</code>–<code>photo12.png</code> (and <code>.jpg</code>) on GitHub Pages.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               ${['ALL', 'MEDIA', 'NOTES'].map((f) => `
                 <button type="button" data-filter="${f}" class="vault-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
-                  state.vaultFilter === f ? 'bg-fuchsia-600 text-white' : 'bg-purple-950/70 text-purple-300 border border-purple-400/20 hover:text-white'
+                  state.vaultFilter === f ? 'bg-cyan-500 text-slate-950' : 'bg-blue-950/70 text-sky-300 border border-sky-400/20 hover:text-white'
                 }">${f === 'ALL' ? 'All 12 Months' : f === 'MEDIA' ? 'With Photos/MP4' : 'Notes Only'}</button>
               `).join('')}
             </div>
@@ -609,28 +609,28 @@
             ${filtered.map((m) => {
               const slot = m.monthIndex + 1;
               return `
-                <article class="rounded-2xl bg-[#190c30]/90 border border-purple-400/25 overflow-hidden flex flex-col justify-between group hover:border-fuchsia-400/60 transition">
+                <article class="rounded-2xl bg-[#0a1a38]/90 border border-sky-400/25 overflow-hidden flex flex-col justify-between group hover:border-cyan-400/65 transition">
                   <div>
-                    <div class="relative h-44 bg-[#0d061a] flex items-center justify-center cursor-pointer overflow-hidden" data-open-lightbox="${m.monthIndex}">
+                    <div class="relative h-44 bg-[#040c1f] flex items-center justify-center cursor-pointer overflow-hidden" data-open-lightbox="${m.monthIndex}">
                       ${
                         m.mediaUrl && m.mediaType === 'video'
                           ? `<video src="${m.mediaUrl}" class="w-full h-full object-cover" muted playsinline preload="metadata"></video>`
                           : m.mediaUrl
                             ? `<img src="${m.mediaUrl}" alt="${escapeHtml(m.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
-                            : `<img src="./photo${slot}.png" alt="${escapeHtml(m.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='./photo${slot}.jpg';}else{this.outerHTML='<div class=\\'text-center px-4 space-y-1\\'><div class=\\'text-3xl opacity-75\\'>🎞️</div><p class=\\'text-xs text-purple-300 font-medium\\'>${escapeHtml(m.month)} 2026</p><p class=\\'text-[11px] text-purple-400\\'>Upload photo${slot}.png or add below</p></div>';}" />`
+                            : `<img src="./photo${slot}.png" alt="${escapeHtml(m.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='./photo${slot}.jpg';}else{this.outerHTML='<div class=\\'text-center px-4 space-y-1\\'><div class=\\'text-3xl opacity-75\\'>🎞️</div><p class=\\'text-xs text-sky-300 font-medium\\'>${escapeHtml(m.month)} 2026</p><p class=\\'text-[11px] text-sky-400\\'>Upload photo${slot}.png or add below</p></div>';}" />`
                       }
-                      <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-black/65 text-fuchsia-200 border border-fuchsia-400/30">${m.mediaType ? m.mediaType.toUpperCase() : m.tag}</span>
+                      <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-black/65 text-cyan-200 border border-cyan-400/35">${m.mediaType ? m.mediaType.toUpperCase() : m.tag}</span>
                     </div>
                     <div class="p-4 space-y-2">
                       <div class="flex items-center justify-between gap-2">
                         <h3 class="font-bold text-white text-sm">${escapeHtml(m.title)}</h3>
                         <button type="button" data-open-lightbox="${m.monthIndex}" class="text-[11px] font-semibold text-cyan-300 hover:underline">View</button>
                       </div>
-                      <textarea data-caption-month="${m.monthIndex}" rows="2" class="w-full rounded-xl bg-black/35 border border-purple-500/25 px-3 py-2 text-xs text-purple-100 focus:outline-none focus:border-fuchsia-400 resize-none" placeholder="Write a memory for ${escapeHtml(m.month)}...">${escapeHtml(m.caption)}</textarea>
+                      <textarea data-caption-month="${m.monthIndex}" rows="2" class="w-full rounded-xl bg-black/35 border border-sky-500/25 px-3 py-2 text-xs text-sky-100 focus:outline-none focus:border-cyan-400 resize-none" placeholder="Write a memory for ${escapeHtml(m.month)}...">${escapeHtml(m.caption)}</textarea>
                     </div>
                   </div>
                   <div class="px-4 pb-4 flex items-center justify-between gap-2">
-                    <label class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-semibold bg-purple-900/70 hover:bg-purple-800 text-purple-100 cursor-pointer transition">
+                    <label class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-semibold bg-blue-900/70 hover:bg-blue-800 text-sky-100 cursor-pointer transition">
                       Upload Photo / MP4
                       <input type="file" accept="image/*,video/mp4,video/*" data-upload-month="${m.monthIndex}" class="hidden" />
                     </label>
@@ -680,7 +680,7 @@
       } else if (memory.mediaUrl) {
         mediaBox.innerHTML = `<img src="${memory.mediaUrl}" alt="${escapeHtml(memory.title)}" class="w-full max-h-[60vh] object-contain" />`;
       } else {
-        mediaBox.innerHTML = `<img src="./photo${slot}.png" alt="${escapeHtml(memory.title)}" class="w-full max-h-[60vh] object-contain" onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='./photo${slot}.jpg';}else{this.outerHTML='<div class=\\'py-16 px-6 text-center text-purple-300 text-sm\\'>No photo or MP4 attached for ${escapeHtml(memory.month)} yet.</div>';}" />`;
+        mediaBox.innerHTML = `<img src="./photo${slot}.png" alt="${escapeHtml(memory.title)}" class="w-full max-h-[60vh] object-contain" onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='./photo${slot}.jpg';}else{this.outerHTML='<div class=\\'py-16 px-6 text-center text-sky-300 text-sm\\'>No photo or MP4 attached for ${escapeHtml(memory.month)} yet.</div>';}" />`;
       }
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -694,26 +694,26 @@
       return `
         <div class="p-5 sm:p-8 flex-1 flex flex-col justify-center">
           <div class="max-w-4xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-8 rounded-3xl bg-[#190b30]/90 border border-fuchsia-400/30 p-6 sm:p-8 space-y-4">
+            <div class="lg:col-span-8 rounded-3xl bg-[#0a1a38]/90 border border-cyan-400/30 p-6 sm:p-8 space-y-4">
               <div class="flex items-center justify-between">
-                <span class="text-xs uppercase tracking-[0.22em] text-fuchsia-300 font-semibold">2027 · Before The Clock Strikes</span>
-                <label class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-900/70 hover:bg-purple-800 text-purple-100 cursor-pointer">
+                <span class="text-xs uppercase tracking-[0.22em] text-cyan-300 font-semibold">2027 · Before The Clock Strikes</span>
+                <label class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-900/70 hover:bg-blue-800 text-sky-100 cursor-pointer">
                   + Strip Photos
                   <input id="letterPhotoInput" type="file" accept="image/*" multiple class="hidden" />
                 </label>
               </div>
-              <textarea id="letterTextarea" rows="10" class="w-full rounded-2xl bg-black/35 border border-purple-400/25 p-4 text-sm sm:text-base text-purple-50 leading-relaxed focus:outline-none focus:border-fuchsia-400">${escapeHtml(state.letterText)}</textarea>
+              <textarea id="letterTextarea" rows="10" class="w-full rounded-2xl bg-black/35 border border-sky-400/25 p-4 text-sm sm:text-base text-sky-50 leading-relaxed focus:outline-none focus:border-cyan-400">${escapeHtml(state.letterText)}</textarea>
               <div class="flex items-center justify-between pt-2">
-                <p class="font-script text-2xl text-fuchsia-300">Happy New Year, ${escapeHtml(state.sender)}</p>
-                <button id="toToastBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white">It’s almost midnight →</button>
+                <p class="font-script text-2xl text-cyan-300">Happy New Year, ${escapeHtml(state.sender)}</p>
+                <button id="toToastBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white">It’s almost midnight →</button>
               </div>
             </div>
-            <div class="lg:col-span-4 rounded-3xl bg-[#140927]/90 border border-purple-400/25 p-4 space-y-3">
-              <p class="text-xs font-semibold text-purple-300 uppercase tracking-wider text-center">Photo Strip</p>
+            <div class="lg:col-span-4 rounded-3xl bg-[#08152e]/90 border border-sky-400/25 p-4 space-y-3">
+              <p class="text-xs font-semibold text-sky-300 uppercase tracking-wider text-center">Photo Strip</p>
               ${
                 stripPhotos.length
                   ? stripPhotos.map((p) => `<div class="rounded-2xl overflow-hidden border border-white/10 bg-black/40 h-32"><img src="${p.mediaUrl || p.url}" alt="Memory strip" class="w-full h-full object-cover" /></div>`).join('')
-                  : [1, 2, 3].map((n) => `<div class="rounded-2xl overflow-hidden border border-dashed border-purple-400/30 bg-purple-950/60 h-28 flex items-center justify-center"><img src="./photo${n}.png" alt="Frame 0${n}" class="w-full h-full object-cover" onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='./photo${n}.jpg';}else{this.outerHTML='<span class=\\'text-xs text-purple-300\\'>Frame 0${n}</span>';}" /></div>`).join('')
+                  : [1, 2, 3].map((n) => `<div class="rounded-2xl overflow-hidden border border-dashed border-sky-400/30 bg-blue-950/60 h-28 flex items-center justify-center"><img src="./photo${n}.png" alt="Frame 0${n}" class="w-full h-full object-cover" onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='./photo${n}.jpg';}else{this.outerHTML='<span class=\\'text-xs text-sky-300\\'>Frame 0${n}</span>';}" /></div>`).join('')
               }
             </div>
           </div>
@@ -748,20 +748,20 @@
             <div class="text-5xl sm:text-6xl mb-4 ${pouring ? 'bottle-pour' : ''}">🍾</div>
             <div class="flex items-end justify-center gap-10 sm:gap-16">
               <div class="flex flex-col items-center">
-                <div class="w-16 h-28 rounded-b-full border-2 border-purple-200/60 bg-white/5 relative overflow-hidden flex items-end"><div class="w-full ${fillHeight} transition-all duration-1000 bg-gradient-to-t from-amber-400 via-yellow-200 to-white/80"></div></div>
-                <div class="w-1 h-10 bg-purple-200/50"></div><div class="w-14 h-2 rounded-full bg-purple-200/50"></div>
-                <span class="text-xs text-purple-300 mt-2">${escapeHtml(state.sender)}</span>
+                <div class="w-16 h-28 rounded-b-full border-2 border-sky-200/60 bg-white/5 relative overflow-hidden flex items-end"><div class="w-full ${fillHeight} transition-all duration-1000 bg-gradient-to-t from-blue-500 via-sky-300 to-white/80"></div></div>
+                <div class="w-1 h-10 bg-sky-200/50"></div><div class="w-14 h-2 rounded-full bg-sky-200/50"></div>
+                <span class="text-xs text-sky-300 mt-2">${escapeHtml(state.sender)}</span>
               </div>
               <div class="flex flex-col items-center">
-                <div class="w-16 h-28 rounded-b-full border-2 border-fuchsia-300/70 bg-white/5 relative overflow-hidden flex items-end"><div class="w-full ${fillHeight} transition-all duration-1000 bg-gradient-to-t from-fuchsia-400 via-amber-200 to-white/80"></div></div>
-                <div class="w-1 h-10 bg-fuchsia-200/50"></div><div class="w-14 h-2 rounded-full bg-fuchsia-200/50"></div>
-                <span class="text-xs text-fuchsia-200 mt-2">${escapeHtml(state.recipient)}</span>
+                <div class="w-16 h-28 rounded-b-full border-2 border-cyan-300/75 bg-white/5 relative overflow-hidden flex items-end"><div class="w-full ${fillHeight} transition-all duration-1000 bg-gradient-to-t from-cyan-400 via-sky-200 to-white/80"></div></div>
+                <div class="w-1 h-10 bg-cyan-200/50"></div><div class="w-14 h-2 rounded-full bg-cyan-200/50"></div>
+                <span class="text-xs text-cyan-200 mt-2">${escapeHtml(state.recipient)}</span>
               </div>
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 z-10">
-            <button id="startToastBtn" type="button" class="px-6 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-amber-400 via-fuchsia-500 to-purple-600 text-slate-950 hover:brightness-110 transition shadow-lg">${cheered ? 'Pour Again' : 'Pour & 3-2-1 Cheers'}</button>
-            <button id="toFinaleBtn" type="button" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-purple-950/80 hover:bg-purple-900 border border-purple-400/30 text-white transition">Rooftop Fireworks →</button>
+            <button id="startToastBtn" type="button" class="px-6 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 text-slate-950 hover:brightness-110 transition shadow-lg">${cheered ? 'Pour Again' : 'Pour & 3-2-1 Cheers'}</button>
+            <button id="toFinaleBtn" type="button" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-blue-950/80 hover:bg-blue-900 border border-sky-400/30 text-white transition">Rooftop Fireworks →</button>
           </div>
         </div>
       `;
@@ -789,20 +789,20 @@
           <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
           <div class="relative z-10 text-center space-y-2 mt-2">
             <p class="text-xs uppercase tracking-[0.28em] text-cyan-300 font-semibold">Midnight Unlocked</p>
-            <h2 class="text-3xl sm:text-6xl font-extrabold text-white neon-text">Happy New Year, <span class="font-script text-fuchsia-300">${escapeHtml(state.recipient)}</span>!</h2>
-            <p class="text-sm sm:text-lg text-purple-100 max-w-xl mx-auto">Big laughs. Main character days. 2027 is your happy era.</p>
+            <h2 class="text-3xl sm:text-6xl font-extrabold text-white neon-text">Happy New Year, <span class="font-script text-cyan-300">${escapeHtml(state.recipient)}</span>!</h2>
+            <p class="text-sm sm:text-lg text-sky-100 max-w-xl mx-auto">Big laughs. Main character days. 2027 is your happy era.</p>
           </div>
-          <div class="relative z-10 w-full max-w-md rounded-3xl bg-[#180b30]/90 border border-fuchsia-400/35 p-3 backdrop-blur-md shadow-xl space-y-2">
+          <div class="relative z-10 w-full max-w-md rounded-3xl bg-[#081a38]/90 border border-cyan-400/35 p-3 backdrop-blur-md shadow-xl space-y-2">
             <div class="flex gap-1.5">
-              <button type="button" data-clip="./video.mp4" class="reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-fuchsia-600 text-white">Clip 1</button>
-              <button type="button" data-clip="./video2.mp4" class="reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-purple-950/80 text-purple-200 border border-purple-400/25">Clip 2</button>
-              <button type="button" data-clip="./video3.mp4" class="reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-purple-950/80 text-purple-200 border border-purple-400/25">Clip 3</button>
+              <button type="button" data-clip="./video.mp4" class="reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950">Clip 1</button>
+              <button type="button" data-clip="./video2.mp4" class="reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-blue-950/80 text-sky-200 border border-sky-400/25">Clip 2</button>
+              <button type="button" data-clip="./video3.mp4" class="reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-blue-950/80 text-sky-200 border border-sky-400/25">Clip 3</button>
             </div>
             <video id="finaleReelVideo" src="./video.mp4" controls playsinline preload="metadata" class="w-full max-h-48 rounded-2xl bg-black object-contain"></video>
           </div>
           <div class="relative z-10 flex flex-wrap items-center justify-center gap-3">
-            <button id="toggleFireworksBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-purple-950/85 hover:bg-purple-900 border border-purple-400/35 text-white transition">${state.fireworksActive ? 'Pause Fireworks' : 'Launch Fireworks'}</button>
-            <button id="replayFromStartBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-fuchsia-600 to-cyan-500 text-slate-950 font-bold transition">Replay From Step 1</button>
+            <button id="toggleFireworksBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-950/85 hover:bg-blue-900 border border-sky-400/35 text-white transition">${state.fireworksActive ? 'Pause Fireworks' : 'Launch Fireworks'}</button>
+            <button id="replayFromStartBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950 font-bold transition">Replay From Step 1</button>
           </div>
         </div>
       `;
@@ -812,8 +812,8 @@
       const vid = document.getElementById('finaleReelVideo');
       vid?.addEventListener('play', () => { if (state.audioPlaying) { htmlAudio.pause(); clearInterval(synthInterval); } });
       document.querySelectorAll('.reel-clip-btn').forEach((btn) => btn.addEventListener('click', () => {
-        document.querySelectorAll('.reel-clip-btn').forEach((b) => { b.className = 'reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-purple-950/80 text-purple-200 border border-purple-400/25'; });
-        btn.className = 'reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-fuchsia-600 text-white';
+        document.querySelectorAll('.reel-clip-btn').forEach((b) => { b.className = 'reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-blue-950/80 text-sky-200 border border-sky-400/25'; });
+        btn.className = 'reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950';
         if (vid) { vid.pause(); vid.src = btn.dataset.clip; vid.load(); }
       }));
       document.getElementById('toggleFireworksBtn')?.addEventListener('click', () => { state.fireworksActive = !state.fireworksActive; renderStage(); requestAnimationFrame(startFireworks); });
@@ -825,36 +825,36 @@
         <div class="p-5 sm:p-8 space-y-6">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <p class="text-xs uppercase tracking-[0.22em] text-fuchsia-300 font-semibold">Personalization Hub</p>
+              <p class="text-xs uppercase tracking-[0.22em] text-cyan-300 font-semibold">Personalization Hub</p>
               <h2 class="text-2xl sm:text-3xl font-bold text-white">Media &amp; Customization Studio</h2>
             </div>
-            <div class="rounded-2xl bg-amber-500/10 border border-amber-400/30 px-4 py-2.5 text-xs text-amber-200 max-w-md">
+            <div class="rounded-2xl bg-sky-500/10 border border-sky-400/30 px-4 py-2.5 text-xs text-sky-200 max-w-md">
               <strong>GitHub Pages:</strong> Commit <code>photo1.png</code>–<code>photo20.png</code> (or <code>.jpg</code>), <code>video.mp4</code>–<code>video3.mp4</code>, <code>song.mp3</code>, and <code>Buji.mp3</code> next to <code>index.html</code>. Local uploads also work in-session.
             </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label class="space-y-1.5 text-xs font-semibold text-purple-200">Recipient Name<input id="cfgRecipient" type="text" value="${escapeHtml(state.recipient)}" class="w-full rounded-xl bg-black/40 border border-purple-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
-            <label class="space-y-1.5 text-xs font-semibold text-purple-200">Sender / Host Name<input id="cfgSender" type="text" value="${escapeHtml(state.sender)}" class="w-full rounded-xl bg-black/40 border border-purple-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
-            <label class="space-y-1.5 text-xs font-semibold text-purple-200">Location<input id="cfgLocation" type="text" value="${escapeHtml(state.location)}" class="w-full rounded-xl bg-black/40 border border-purple-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
-            <label class="space-y-1.5 text-xs font-semibold text-purple-200">Dress Code<input id="cfgDressCode" type="text" value="${escapeHtml(state.dressCode)}" class="w-full rounded-xl bg-black/40 border border-purple-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
-            <label class="md:col-span-2 space-y-1.5 text-xs font-semibold text-purple-200">Party Invite Note<textarea id="cfgPartyNote" rows="2" class="w-full rounded-xl bg-black/40 border border-purple-400/30 px-3.5 py-2.5 text-sm text-white">${escapeHtml(state.partyNote)}</textarea></label>
+            <label class="space-y-1.5 text-xs font-semibold text-sky-200">Recipient Name<input id="cfgRecipient" type="text" value="${escapeHtml(state.recipient)}" class="w-full rounded-xl bg-black/40 border border-sky-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
+            <label class="space-y-1.5 text-xs font-semibold text-sky-200">Sender / Host Name<input id="cfgSender" type="text" value="${escapeHtml(state.sender)}" class="w-full rounded-xl bg-black/40 border border-sky-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
+            <label class="space-y-1.5 text-xs font-semibold text-sky-200">Location<input id="cfgLocation" type="text" value="${escapeHtml(state.location)}" class="w-full rounded-xl bg-black/40 border border-sky-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
+            <label class="space-y-1.5 text-xs font-semibold text-sky-200">Dress Code<input id="cfgDressCode" type="text" value="${escapeHtml(state.dressCode)}" class="w-full rounded-xl bg-black/40 border border-sky-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
+            <label class="md:col-span-2 space-y-1.5 text-xs font-semibold text-sky-200">Party Invite Note<textarea id="cfgPartyNote" rows="2" class="w-full rounded-xl bg-black/40 border border-sky-400/30 px-3.5 py-2.5 text-sm text-white">${escapeHtml(state.partyNote)}</textarea></label>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <label class="rounded-2xl bg-[#190c30]/90 border border-purple-400/25 p-4 cursor-pointer hover:border-fuchsia-400/60 transition block">
+            <label class="rounded-2xl bg-[#0a1a38]/90 border border-sky-400/25 p-4 cursor-pointer hover:border-cyan-400/65 transition block">
               <p class="text-sm font-bold text-white">Bulk Photos / MP4s</p>
-              <p class="text-xs text-purple-300 mt-1">Assigns sequentially across 2026 months.</p>
+              <p class="text-xs text-sky-300 mt-1">Assigns sequentially across 2026 months.</p>
               <input id="bulkMediaInput" type="file" accept="image/*,video/*" multiple class="hidden" />
             </label>
-            <label class="rounded-2xl bg-[#190c30]/90 border border-purple-400/25 p-4 cursor-pointer hover:border-cyan-400/60 transition block">
+            <label class="rounded-2xl bg-[#0a1a38]/90 border border-sky-400/25 p-4 cursor-pointer hover:border-cyan-400/65 transition block">
               <p class="text-sm font-bold text-white">Party MP3 Audio</p>
-              <p class="text-xs text-purple-300 mt-1">${state.uploadedAudioName ? escapeHtml(state.uploadedAudioName) : 'Upload MP3 for Dance Floor.'}</p>
+              <p class="text-xs text-sky-300 mt-1">${state.uploadedAudioName ? escapeHtml(state.uploadedAudioName) : 'Upload MP3 for Dance Floor.'}</p>
               <input id="studioMp3Input" type="file" accept="audio/*" class="hidden" />
             </label>
-            <div class="rounded-2xl bg-[#190c30]/90 border border-purple-400/25 p-4 flex flex-col justify-between gap-2">
+            <div class="rounded-2xl bg-[#0a1a38]/90 border border-sky-400/25 p-4 flex flex-col justify-between gap-2">
               <p class="text-sm font-bold text-white">Config JSON</p>
               <div class="flex items-center gap-2">
-                <button id="exportJsonBtn" type="button" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold bg-fuchsia-600 hover:bg-fuchsia-500 text-white">Export</button>
-                <label class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-semibold bg-purple-900 hover:bg-purple-800 text-white cursor-pointer">Import<input id="importJsonInput" type="file" accept="application/json" class="hidden" /></label>
+                <button id="exportJsonBtn" type="button" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-500 hover:bg-cyan-400 text-slate-950">Export</button>
+                <label class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-semibold bg-blue-900 hover:bg-blue-800 text-white cursor-pointer">Import<input id="importJsonInput" type="file" accept="application/json" class="hidden" /></label>
               </div>
             </div>
           </div>
