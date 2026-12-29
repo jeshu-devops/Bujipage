@@ -2,980 +2,960 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy New Year 2027, Princess Buji ✨</title>
-
-  <!-- Google Fonts: Great Vibes, Playfair Display, Poppins -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buji 2027 — Neon New Year Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            script: ['Pacifico', 'cursive'],
+          },
+          colors: {
+            neon: {
+              purple: '#a855f7',
+              violet: '#7c3aed',
+              pink: '#ec4899',
+              cyan: '#22d3ee',
+              dark: '#090512',
+              card: '#140b24',
+            },
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --gold-1: #fff4c9;
-      --gold-2: #e9b949;
-      --gold-3: #9a6b14;
-      --navy: #08040f;
-      --navy-2: #1e0b5c;
-      --pink: #ff4fa3;
-      --pink-soft: #f9a8c4;
-      --gold-glow: rgba(233, 185, 73, 0.5);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    ::selection {
-      background: var(--gold-2);
-      color: var(--navy);
-    }
-
+    :root { color-scheme: dark; }
     body {
-      margin: 0;
-      padding: 0;
-      min-height: 100dvh;
-      font-family: 'Poppins', system-ui, sans-serif;
-      color: #fff8eb;
-      background:
-        radial-gradient(ellipse at 50% -10%, rgba(233, 185, 73, 0.16), transparent 55%),
-        radial-gradient(ellipse at 50% 110%, rgba(109, 40, 217, 0.45), transparent 60%),
-        linear-gradient(180deg, #08040f 0%, #160a33 100%);
-      background-attachment: fixed;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
+      background: radial-gradient(circle at 20% 10%, #241046 0%, #0b0617 48%, #06030d 100%);
+      color: #f5f3ff;
       overflow-x: hidden;
-      user-select: none;
     }
-
-    /* Subtle Damask Pattern */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.05;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 8c6 10 16 14 24 10-6 8-6 18 0 26-8-4-18 0-24 10-6-10-16-14-24-10 6-8 6-18 0-26 8 4 18 0 24-10z' fill='%23f5c451'/%3E%3C/svg%3E");
-      background-size: 80px 80px;
+    .neon-border {
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.16), inset 0 0 18px rgba(168, 85, 247, 0.08);
     }
-
-    /* Ambient Glowing Orbs */
-    .pastel-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(85px);
-      pointer-events: none;
-      z-index: 0;
-      animation: orbDrift 11s ease-in-out infinite alternate;
+    .neon-text {
+      text-shadow: 0 0 18px rgba(217, 70, 239, 0.65), 0 0 38px rgba(139, 92, 246, 0.45);
     }
-    .orb-1 { width: 320px; height: 320px; background: rgba(214, 36, 92, 0.35); top: -70px; left: -70px; }
-    .orb-2 { width: 320px; height: 320px; background: rgba(167, 139, 250, 0.3); bottom: -80px; right: -60px; animation-delay: -4s; }
-    .orb-3 { width: 240px; height: 240px; background: rgba(245, 196, 81, 0.22); top: 40%; right: -45px; animation-delay: -2s; }
-
-    @keyframes orbDrift {
-      0% { transform: translate(0, 0) scale(1); opacity: 0.38; }
-      100% { transform: translate(24px, -20px) scale(1.16); opacity: 0.58; }
+    .curtain-panel {
+      background: repeating-linear-gradient(90deg, #2b0d4b 0px, #4c1d95 14px, #24093d 28px);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    /* Typography */
-    .font-script { font-family: 'Great Vibes', cursive; }
-    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
-
-    .gold-foil {
-      background-image: linear-gradient(100deg, var(--gold-3) 0%, var(--gold-2) 35%, var(--gold-1) 50%, var(--gold-2) 65%, var(--gold-3) 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(245, 196, 81, 0.25));
-      animation: foil 6s linear infinite;
+    .curtain-open-left { transform: translateX(-100%); }
+    .curtain-open-right { transform: translateX(100%); }
+    @keyframes danceBob {
+      0%, 100% { transform: translateY(0px) rotate(-3deg) scale(1); }
+      50% { transform: translateY(-12px) rotate(3deg) scale(1.04); }
     }
-    @keyframes foil { to { background-position: 220% center; } }
-
-    /* Header & Music Pill */
-    header {
-      position: relative;
-      z-index: 30;
-      width: 100%;
-      max-width: 640px;
-      padding: 16px 16px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    @keyframes danceBobAlt {
+      0%, 100% { transform: translateY(-6px) rotate(3deg) scale(1.03); }
+      50% { transform: translateY(6px) rotate(-3deg) scale(0.98); }
     }
-
-    .nav-left { display: flex; align-items: center; gap: 8px; }
-
-    .btn-back {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: rgba(18, 9, 31, 0.9);
-      border: 1px solid rgba(233, 185, 73, 0.7);
-      color: var(--gold-1);
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .avatar-dance-a { animation: danceBob 1.15s ease-in-out infinite; }
+    .avatar-dance-b { animation: danceBobAlt 1.15s ease-in-out infinite; }
+    .paused-anim { animation-play-state: paused !important; }
+    @keyframes pourTilt {
+      0% { transform: rotate(0deg) translate(0, 0); }
+      35% { transform: rotate(-42deg) translate(-18px, 14px); }
+      75% { transform: rotate(-42deg) translate(-18px, 14px); }
+      100% { transform: rotate(0deg) translate(0, 0); }
     }
-    .btn-back.hidden { visibility: hidden; pointer-events: none; }
-
-    .progress-dots { display: flex; align-items: center; gap: 5px; }
-    .dot { height: 6px; width: 6px; border-radius: 99px; background: rgba(167, 139, 250, 0.4); transition: all 0.3s ease; }
-    .dot.active { width: 18px; background: var(--gold-2); }
-    .dot.done { background: var(--pink); }
-
-    .music-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(18, 9, 31, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(233, 185, 73, 0.6);
-      font-size: 11px;
-      color: var(--gold-1);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    .bottle-pour { animation: pourTilt 2.4s ease-in-out forwards; }
+    .grid-floor {
+      background-image:
+        linear-gradient(to right, rgba(168, 85, 247, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(236, 72, 153, 0.18) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
-
-    .eq-wrap { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
-    .eq-bar { width: 2.5px; height: 4px; border-radius: 99px; background: var(--gold-2); }
-    .music-playing .eq-bar:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite alternate; background: var(--pink); }
-    .music-playing .eq-bar:nth-child(2) { animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate; background: #fde047; }
-    .music-playing .eq-bar:nth-child(3) { animation: eqBounce 0.75s ease-in-out 0.3s infinite alternate; background: #38bdf8; }
-    @keyframes eqBounce { 0% { height: 4px; } 100% { height: 14px; } }
-
-    .btn-mini {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 79, 163, 0.5);
-      background: rgba(255, 79, 163, 0.22);
-      color: var(--gold-1);
-      font-size: 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Main Stage & Royal Card */
-    main {
-      position: relative;
-      z-index: 20;
-      flex: 1;
-      width: 100%;
-      max-width: 500px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .stage {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(16px) scale(0.97);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .stage.active {
-      display: flex;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .royal-card {
-      width: 100%;
-      border-radius: 26px;
-      padding: 28px 22px;
-      background: linear-gradient(155deg, rgba(92, 16, 62, 0.88) 0%, rgba(24, 6, 22, 0.92) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(245, 196, 81, 0.65);
-      box-shadow:
-        0 24px 55px -12px rgba(0, 0, 0, 0.72),
-        0 0 28px -6px rgba(255, 79, 163, 0.28),
-        inset 0 1px 0 rgba(253, 224, 71, 0.35);
-      position: relative;
-      overflow: hidden;
-    }
-    .royal-card.lights-on {
-      background: linear-gradient(160deg, rgba(120, 22, 82, 0.92) 0%, rgba(40, 8, 34, 0.94) 100%);
-      box-shadow:
-        0 24px 55px -12px rgba(0, 0, 0, 0.6),
-        0 0 42px -4px rgba(253, 224, 71, 0.45),
-        inset 0 1px 0 rgba(254, 240, 138, 0.6);
-    }
-
-    .kicker {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #ffe27a;
-      margin: 0 0 4px;
-    }
-
-    h1 { font-size: 40px; line-height: 1.1; margin: 4px 0 8px; }
-    h2 { font-size: 26px; line-height: 1.2; margin: 4px 0 6px; }
-    .subtext { font-size: 13px; color: #c4b5fd; margin: 0 0 16px; line-height: 1.5; }
-
-    /* Buttons */
-    .btn-royal {
-      background: linear-gradient(135deg, #ff4fa3 0%, #f5c451 55%, #fde047 100%);
-      background-size: 200% auto;
-      color: #0b0b12;
-      border: 1.5px solid rgba(254, 240, 138, 0.85);
-      box-shadow: 0 10px 26px -6px rgba(255, 79, 163, 0.5), 0 0 14px rgba(245, 196, 81, 0.35);
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    .btn-royal:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 0 24px var(--gold-glow); }
-    .btn-royal:active { transform: scale(0.97); }
-
-    .btn-ghost {
-      background: rgba(46, 20, 130, 0.75);
-      border: 1px solid rgba(233, 185, 73, 0.6);
-      color: var(--gold-1);
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .btn-ghost:hover { background: rgba(109, 40, 217, 0.6); }
-
-    /* Countdown */
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 14px 0 20px;
-    }
-    .cd-box {
-      border-radius: 14px;
-      background: rgba(255, 79, 163, 0.14);
-      border: 1px solid rgba(233, 185, 73, 0.65);
-      padding: 10px 4px;
-    }
-    .cd-num { font-size: 22px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
-    .cd-lbl { font-size: 9px; letter-spacing: 0.18em; color: var(--gold-1); margin-top: 2px; }
-
-    /* Scrapbook Frames */
-    .scrapbook-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 10px 0 14px;
-    }
-    .arrow-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(18, 9, 31, 0.9);
-      border: 1px solid var(--gold-2);
-      color: var(--gold-1);
-      font-size: 18px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .polaroid {
-      background: #fffdf7;
-      padding: 10px 10px 16px;
-      border-radius: 10px;
-      width: 100%;
-      max-width: 270px;
-      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(245, 196, 81, 0.75);
-      transition: transform 0.35s ease;
-    }
-    .polaroid-media {
-      position: relative;
-      width: 100%;
-      height: 240px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #14060f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .frame-ornate { border: 6px double #e9b949; box-shadow: inset 0 0 0 2px rgba(253, 230, 138, 0.4), 0 0 20px rgba(233, 185, 73, 0.45); }
-    .frame-hearts { border: 4px solid #fb7185; box-shadow: 0 0 20px rgba(244, 114, 182, 0.55); }
-    .frame-moonlit { border: 4px solid #c4b5fd; box-shadow: 0 0 22px rgba(196, 181, 253, 0.55); }
-    .frame-neon { border: 3px solid #38bdf8; box-shadow: 0 0 18px #38bdf8, inset 0 0 14px rgba(56, 189, 248, 0.3); }
-
-    .polaroid-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: blur(12px) saturate(1.2);
-      opacity: 0.5;
-    }
-    .polaroid-photo {
-      position: relative;
-      z-index: 1;
-      max-width: calc(100% - 16px);
-      max-height: calc(100% - 16px);
-      object-fit: contain;
-      border-radius: 8px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
-    }
-    .polaroid-missing {
-      position: relative;
-      z-index: 2;
-      color: var(--gold-1);
-      font-size: 12px;
-      padding: 12px;
-      text-align: center;
-      line-height: 1.5;
-    }
-    .polaroid-caption {
-      font-family: 'Great Vibes', cursive;
-      font-size: 22px;
-      color: #160a33;
-      margin: 10px 4px 2px;
-      line-height: 1.25;
-    }
-    .polaroid-count {
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #6d28d9;
-      font-weight: 600;
-      margin: 0;
-    }
-
-    /* Video Player */
-    .clip-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-    .clip-tabs button { flex: 1; padding: 8px 6px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; border: 1px solid rgba(233, 185, 73, 0.6); }
-    .clip-active { background: linear-gradient(90deg, #ff4fa3, #f5c451); color: #0b0b12; }
-    .clip-inactive { background: rgba(46, 20, 130, 0.8); color: var(--gold-1); }
-
-    .video-frame {
-      padding: 5px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(255, 79, 163, 0.8), rgba(233, 185, 73, 0.9), rgba(56, 189, 248, 0.7));
-      margin-bottom: 12px;
-    }
-    video {
-      width: 100%;
-      max-height: 260px;
-      border-radius: 12px;
-      background: #000;
-      display: block;
-    }
-
-    /* Wish Jar */
-    .jar-note-box {
-      width: 100%;
-      min-height: 92px;
-      border-radius: 16px;
-      background: rgba(18, 6, 58, 0.9);
-      border: 1.5px solid rgba(233, 185, 73, 0.65);
-      padding: 14px;
-      margin: 12px 0 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    /* Cream Paper Letter */
-    .royal-paper {
-      position: relative;
-      background-color: #fffaf0;
-      background-image: repeating-linear-gradient(transparent 0 27px, rgba(232, 217, 190, 0.5) 27px 28px);
-      color: #2a1458;
-      border: 2px solid #e9b949;
-      border-radius: 8px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-      padding: 24px 18px 20px;
-      text-align: left;
-      margin-bottom: 14px;
-    }
-    .royal-paper::before {
-      content: "";
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      width: 68px;
-      height: 18px;
-      transform: translateX(-50%) rotate(-2deg);
-      background: rgba(233, 185, 73, 0.8);
-      border-radius: 3px;
-    }
-    .letter-greeting { font-family: 'Great Vibes', cursive; font-size: 28px; color: #a3123e; margin: 0 0 8px; }
-    .letter-body { font-family: 'Great Vibes', cursive; font-size: 22px; line-height: 1.55; color: #2a1458; white-space: pre-line; margin: 0; }
-    .letter-signoff { font-family: 'Great Vibes', cursive; font-size: 26px; color: #6d28d9; text-align: right; margin: 12px 0 0; }
-
-    /* Cassette Voice Note */
-    .cassette-box {
-      border-radius: 16px;
-      background: rgba(18, 9, 31, 0.92);
-      border: 1.5px solid var(--gold-2);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .reel {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px dashed var(--gold-2);
-      background: #1e0b5c;
-    }
-    .reel.spin { animation: spinReel 2s linear infinite; }
-    @keyframes spinReel { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    /* Red Carpet Door Reveal */
-    .carpet-box {
-      position: relative;
-      width: 100%;
-      height: 240px;
-      border-radius: 18px;
-      border: 2px solid var(--gold-2);
-      background: linear-gradient(180deg, #3b0508 0%, #7a0f1c 50%, #1a0306 100%);
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 10px 0 14px;
-    }
-    .carpet-photo {
-      max-width: 82%;
-      max-height: 86%;
-      border-radius: 10px;
-      border: 2px solid #fde68a;
-      object-fit: contain;
-    }
-    .door {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-      background: linear-gradient(90deg, #7f1d1d, #b91c1c, #7f1d1d);
-      z-index: 5;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold-1);
-      font-size: 26px;
-    }
-    .door-left { left: 0; border-right: 2px solid var(--gold-2); }
-    .door-right { right: 0; border-left: 2px solid var(--gold-2); }
-    .carpet-box.opened .door-left { transform: translateX(-100%); }
-    .carpet-box.opened .door-right { transform: translateX(100%); }
-
-    footer {
-      position: relative;
-      z-index: 20;
-      padding: 12px 16px 18px;
-      font-size: 11px;
-      color: rgba(255, 244, 201, 0.72);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      opacity: 0;
-      background: #08040f;
-      border: 1.5px solid var(--gold-2);
-      color: var(--gold-1);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      z-index: 99;
-      transition: all 0.3s ease;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   </style>
 </head>
-<body>
-  <div class="pastel-orb orb-1"></div>
-  <div class="pastel-orb orb-2"></div>
-  <div class="pastel-orb orb-3"></div>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-fuchsia-500/40 selection:text-white">
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#090512]/80 border-b border-purple-500/20">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-violet-700 text-white font-bold shadow-lg shadow-purple-600/30">
+            27
+          </span>
+          <div class="truncate">
+            <h1 id="headerTitle" class="text-sm sm:text-base font-bold tracking-tight text-white truncate">
+              Buji’s 2027 Midnight Experience
+            </h1>
+            <p id="headerSubtitle" class="text-[11px] sm:text-xs text-purple-300/80 truncate">
+              7-step neon party, 2026 memory vault &amp; live studio
+            </p>
+          </div>
+        </div>
 
-  <!-- Background Music & Voice Note (upload MP3s to GitHub root folder) -->
-  <audio id="bg-audio" src="./song.mp3" loop preload="auto"></audio>
-  <audio id="voice-audio" src="./Buji.mp3" preload="auto"></audio>
-
-  <header>
-    <div class="nav-left">
-      <button id="btn-back" class="btn-back hidden" onclick="prevStage()" aria-label="Back">‹</button>
-      <div id="progress-dots" class="progress-dots"></div>
-    </div>
-    <div id="music-pill" class="music-pill">
-      <div class="eq-wrap">
-        <span class="eq-bar"></span>
-        <span class="eq-bar"></span>
-        <span class="eq-bar"></span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="quickAudioBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-950/80 hover:bg-purple-800/70 border border-purple-400/30 text-purple-100 transition flex items-center gap-1.5"
+            aria-label="Toggle music"
+          >
+            <span id="quickAudioIcon">▶</span>
+            <span class="hidden sm:inline" id="quickAudioLabel">Synth Beat</span>
+          </button>
+          <button
+            id="jumpStudioBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-fuchsia-600 to-violet-600 hover:from-fuchsia-500 hover:to-violet-500 text-white shadow-md shadow-fuchsia-600/25 transition"
+          >
+            Studio
+          </button>
+        </div>
       </div>
-      <span id="track-label">Our Song 🎵</span>
-      <button id="btn-play" class="btn-mini" onclick="toggleMusic()" aria-label="Play or pause">▶</button>
-      <button id="btn-next" class="btn-mini" onclick="nextBgmTrack()" aria-label="Next song" title="Next BGM">⏭</button>
+
+      <nav aria-label="Experience steps" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+        <div id="stepperContainer" class="flex items-center gap-1.5 w-full"></div>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <!-- STEP 1: WELCOME & 2027 COUNTDOWN -->
-    <section id="stage-1" class="stage active">
-      <div class="royal-card">
-        <p class="kicker">2026 Memories → 2027 Magic</p>
-        <h1 class="font-script gold-foil">Happy New Year, Buji</h1>
-        <p class="subtext">From Jeshu, with all my love — celebrating our whole year together and stepping into 2027.</p>
+  <div id="toastBanner" class="fixed bottom-20 right-4 z-50 hidden max-w-sm rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium bg-[#1b0d33]/95 border border-fuchsia-400/40 text-purple-100 shadow-2xl backdrop-blur-md"></div>
 
-        <div class="countdown-grid">
-          <div class="cd-box"><div id="cd-d" class="cd-num">00</div><div class="cd-lbl">DAYS</div></div>
-          <div class="cd-box"><div id="cd-h" class="cd-num">00</div><div class="cd-lbl">HOURS</div></div>
-          <div class="cd-box"><div id="cd-m" class="cd-num">00</div><div class="cd-lbl">MINS</div></div>
-          <div class="cd-box"><div id="cd-s" class="cd-num">00</div><div class="cd-lbl">SECS</div></div>
-        </div>
-
-        <button class="btn-royal" onclick="startJourney()">Open Your 2027 Surprise ✨</button>
-      </div>
-    </section>
-
-    <!-- STEP 2: TURN ON THE LIGHTS -->
-    <section id="stage-2" class="stage">
-      <div id="lights-card" class="royal-card">
-        <p class="kicker">Step 2 of 7 • Shhh...</p>
-        <h2 class="font-serif gold-foil">Turn On The Lights</h2>
-        <p id="lights-sub" class="subtext">The room is waiting for you, Princess Buji. Tap below to light up 2027.</p>
-        <div id="bulb-icon" style="font-size: 56px; margin: 10px 0 18px;">🕯️</div>
-        <button id="btn-lights" class="btn-royal" onclick="turnOnLights()">Turn On Lights 💡</button>
-        <button id="btn-lights-next" class="btn-royal" style="display:none;" onclick="goToStage(3)">See Our 2026 Memories 📸</button>
-      </div>
-    </section>
-
-    <!-- STEP 3: 2026 MEMORY SCRAPBOOK (photo1.png - photo20.png / .jpg) -->
-    <section id="stage-3" class="stage">
-      <div class="royal-card">
-        <p class="kicker">Step 3 of 7 • Whole Year Scrapbook</p>
-        <h2 class="font-serif gold-foil">Our 2026 Memories</h2>
-        <p class="subtext">Upload <strong>photo1.png</strong> to <strong>photo20.png</strong> (or <strong>.jpg</strong>) in your GitHub repo.</p>
-
-        <div class="scrapbook-wrap">
-          <button class="arrow-btn" onclick="prevPhoto()" aria-label="Previous">‹</button>
-          <div id="polaroid" class="polaroid">
-            <div id="polaroid-media" class="polaroid-media frame-ornate"></div>
-            <p id="polaroid-caption" class="polaroid-caption"></p>
-            <p id="polaroid-count" class="polaroid-count"></p>
-          </div>
-          <button class="arrow-btn" onclick="nextPhoto()" aria-label="Next">›</button>
-        </div>
-
-        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
-          <button id="btn-slide" class="btn-ghost" onclick="toggleSlideshow()">⏸ Pause</button>
-          <button class="btn-royal" onclick="goToStage(4)">Watch Video Reels 🎬</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 4: VIDEO REELS (video.mp4, video2.mp4, video3.mp4) -->
-    <section id="stage-4" class="stage">
-      <div class="royal-card">
-        <p class="kicker">Step 4 of 7 • Royal Cinema</p>
-        <h2 class="font-serif gold-foil">Our 2026 Video Reels</h2>
-        <div class="clip-tabs">
-          <button id="tab-v1" class="clip-active" onclick="switchVideo(0)">🎬 Clip 1</button>
-          <button id="tab-v2" class="clip-inactive" onclick="switchVideo(1)">✨ Clip 2</button>
-          <button id="tab-v3" class="clip-inactive" onclick="switchVideo(2)">🎉 Clip 3</button>
-        </div>
-        <div class="video-frame">
-          <video id="reel-video" src="./video.mp4" controls playsinline preload="metadata"></video>
-        </div>
-        <p id="video-caption" class="font-script gold-foil" style="font-size:24px; margin:6px 0 16px;">Every second with you feels like magic</p>
-        <button class="btn-royal" onclick="goToStage(5)">Open Wish Jar 🏺</button>
-      </div>
-    </section>
-
-    <!-- STEP 5: STARRY WISH JAR -->
-    <section id="stage-5" class="stage">
-      <div class="royal-card">
-        <p class="kicker">Step 5 of 7 • Reasons I Adore You</p>
-        <h2 class="font-serif gold-foil">Starry Wish Jar</h2>
-        <button onclick="pullNote()" style="background:none; border:none; font-size:56px; cursor:pointer; margin:6px 0;">🏺</button>
-        <div class="jar-note-box">
-          <div id="jar-idx" class="kicker" style="margin-bottom:6px;">Tap the jar above ✨</div>
-          <div id="jar-text" class="font-serif" style="font-style:italic; font-size:14px; color:#fff;">"Sweet notes from our whole year together..."</div>
-        </div>
-        <button class="btn-royal" onclick="goToStage(6)">Read Letter &amp; Voice Note 💌</button>
-      </div>
-    </section>
-
-    <!-- STEP 6: LETTER & CASSETTE VOICE NOTE -->
-    <section id="stage-6" class="stage">
-      <div class="royal-card">
-        <p class="kicker">Step 6 of 7 • For Buji's Eyes Only</p>
-        <div class="royal-paper">
-          <p class="letter-greeting">My Dearest Buji,</p>
-          <p class="letter-body">Thank you for making 2026 so unforgettable. Every laugh, every memory, and every moment with you is my favourite part of the year.
-
-Here is to a brighter, happier 2027 together. I am always cheering for you and always right by your side.</p>
-          <p class="letter-signoff">Forever yours, Jeshu 💕</p>
-        </div>
-
-        <div class="cassette-box">
-          <div id="reel-l" class="reel"></div>
-          <div style="text-align:left; flex:1;">
-            <div style="font-size:11px; font-weight:700; color:#ffe27a;">📼 Voice Note (Buji.mp3)</div>
-            <div id="voice-status" style="font-size:10px; color:#c4b5fd;">Tap play to listen</div>
-          </div>
-          <div id="reel-r" class="reel"></div>
-          <button id="btn-voice" class="btn-royal" style="padding:8px 14px; font-size:12px;" onclick="toggleVoice()">▶</button>
-        </div>
-
-        <button class="btn-royal" onclick="goToStage(7)">Red Carpet Finale 🥂</button>
-      </div>
-    </section>
-
-    <!-- STEP 7: RED CARPET GRAND FINALE -->
-    <section id="stage-7" class="stage">
-      <div class="royal-card">
-        <p class="kicker">Step 7 of 7 • Grand Finale</p>
-        <h2 class="font-script gold-foil" style="font-size:38px;">Cheers To 2027, Buji!</h2>
-        <div id="carpet-box" class="carpet-box" onclick="openCarpet()">
-          <img id="carpet-img" class="carpet-photo" src="./photo1.png" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='./photo1.jpg';}" alt="Buji" />
-          <div class="door door-left">✨</div>
-          <div class="door door-right">🥂</div>
-        </div>
-        <p class="subtext">Tap the red carpet doors to reveal your photo.</p>
-        <button class="btn-ghost" onclick="goToStage(1)">Replay From Start ↺</button>
-      </div>
-    </section>
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+    <section id="stageContainer" class="neon-border rounded-3xl bg-[#110820]/85 backdrop-blur-xl overflow-hidden relative min-h-[540px] flex flex-col"></section>
   </main>
 
-  <footer>Made with endless love for Buji, by Jeshu 🎀</footer>
-  <div id="toast" class="toast"></div>
+  <footer class="sticky bottom-0 z-30 backdrop-blur-xl bg-[#090512]/85 border-t border-purple-500/20">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <button
+        id="prevStepBtn"
+        type="button"
+        class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-purple-950/70 hover:bg-purple-900/80 disabled:opacity-40 disabled:pointer-events-none border border-purple-400/25 text-purple-100 transition"
+      >
+        ← Back
+      </button>
+
+      <div class="text-center">
+        <span id="stepCounterText" class="text-xs sm:text-sm font-semibold text-purple-200">Step 1 of 7</span>
+        <p class="text-[11px] text-purple-400 hidden sm:block">Tip: Use Left / Right arrow keys to move</p>
+      </div>
+
+      <button
+        id="nextStepBtn"
+        type="button"
+        class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-fuchsia-600 via-purple-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 disabled:opacity-40 disabled:pointer-events-none text-white shadow-lg shadow-purple-700/30 transition"
+      >
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="neon-border rounded-3xl bg-[#140a26] max-w-2xl w-full overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-purple-500/20">
+        <div>
+          <h3 id="lightboxTitle" class="font-bold text-white text-base"></h3>
+          <p id="lightboxMeta" class="text-xs text-purple-300"></p>
+        </div>
+        <button id="closeLightboxBtn" type="button" class="px-3 py-1.5 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-xs font-semibold text-white">
+          Close ✕
+        </button>
+      </div>
+      <div id="lightboxMedia" class="bg-black flex items-center justify-center max-h-[62vh] overflow-hidden"></div>
+      <div class="p-5 space-y-2">
+        <p id="lightboxCaption" class="text-sm text-purple-100 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const TOTAL_STAGES = 7;
-    let currentStage = 1;
-    let photoIdx = 0;
-    let slideTimer = null;
-    let isMusicPlaying = false;
-    let isVoicePlaying = false;
-    let resumeBgmAfterMedia = false;
-    let jarIdx = -1;
-    let bgmIdx = 0;
-
-    // Upload these MP3 files to your GitHub root folder
-    const BGM_TRACKS = [
-      { src: './song.mp3', label: 'Our Song 🎵' },
-      { src: './slideshow.mp3', label: 'Memory Song 💕' },
-      { src: './slideshow2.mp3', label: '2027 Vibe ✨' }
+    const STEPS = [
+      { id: 1, label: 'Invite', short: '1. Invite' },
+      { id: 2, label: 'Dance Floor', short: '2. Dance' },
+      { id: 3, label: '2026 Vault', short: '3. Vault' },
+      { id: 4, label: 'Letter', short: '4. Letter' },
+      { id: 5, label: 'Toast', short: '5. Toast' },
+      { id: 6, label: 'Finale', short: '6. Finale' },
+      { id: 7, label: 'Studio', short: '7. Studio' },
     ];
 
-    // Upload these MP4 files to your GitHub root folder
-    const VIDEOS = [
-      { src: './video.mp4', caption: 'Every second with you feels like magic' },
-      { src: './video2.mp4', caption: 'My favourite chapter is always the one with you ✨' },
-      { src: './video3.mp4', caption: 'Cheers to 2027, my dear Buji 🥂' }
+    const MONTHS = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
     ];
 
-    const MEMORIES = Array.from({ length: 20 }, (_, i) => ({
-      num: i + 1,
-      caption: [
-        "Where our 2026 magic began",
-        "That smile is my favourite view",
-        "Every mile worth crossing for you",
-        "Under the same starry sky",
-        "Your laughter is my favourite sound",
-        "Sweetest moments together",
-        "Shining brighter every day",
-        "My safe place and adventure",
-        "Memories too precious to forget",
-        "Princess Buji, always",
-        "Every little detail stays with me",
-        "From city to city with you",
-        "Brightest days and warmest hugs",
-        "Counting down to every next meet",
-        "Here is to our story in 2027",
-        "Unforgettable moments together",
-        "Always grateful for us",
-        "More trips, smiles and love ahead",
-        "Forever my favourite notification",
-        "Cheers to 2027, my dear Buji!"
-      ][i]
-    }));
-
-    const FRAMES = ['frame-ornate', 'frame-hearts', 'frame-moonlit', 'frame-neon'];
-
-    const JAR_NOTES = [
-      "Your smile instantly makes my toughest days lighter.",
-      "Our late-night talks where time completely disappears.",
-      "The way you turn ordinary moments into magic.",
-      "Distance means nothing when you mean everything.",
-      "I am so proud of you and everything you did in 2026.",
-      "Here is to making 2027 our happiest year yet!"
-    ];
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
+    function createDefaultMemories() {
+      const presets = [
+        'Fresh start energy & late-night chai plans.',
+        'Long drives, inside jokes, and finding our rhythm.',
+        'Spring laughs and random voice notes that ran too long.',
+        'Warm evenings, street food stops, and zero rush.',
+        'Playlist swaps and turning ordinary days into reels.',
+        'Mid-year check-in: still my favourite person.',
+        'Monsoon rain on the window and comfort movies.',
+        'Celebrating small wins like festival fireworks.',
+        'Golden hour snapshots and shared headphones.',
+        'Festive lights, dress-ups, and endless photos.',
+        'Cozy countdown prep and planning 2027 dreams.',
+        'Closing 2026 grateful for every single memory with you.',
+      ];
+      return MONTHS.map((month, idx) => ({
+        monthIndex: idx,
+        month,
+        title: `${month} 2026`,
+        caption: presets[idx],
+        tag: idx < 4 ? 'Early 2026' : idx < 8 ? 'Mid Year' : 'Year End',
+        mediaType: null,
+        mediaUrl: null,
+        mediaName: '',
+      }));
     }
 
-    function renderDots() {
-      const box = document.getElementById('progress-dots');
-      box.innerHTML = '';
-      for (let i = 1; i <= TOTAL_STAGES; i++) {
-        const d = document.createElement('span');
-        d.className = 'dot' + (i === currentStage ? ' active' : i < currentStage ? ' done' : '');
-        box.appendChild(d);
+    const state = {
+      currentStep: 1,
+      recipient: 'Buji',
+      sender: 'Yours Always',
+      partyDate: '31 · 12 · 2026 · MIDNIGHT',
+      location: 'Rooftop Neon Lounge',
+      dressCode: 'Sparkles & Party Hats',
+      partyNote: 'Every day of 2026 felt brighter with you around. Tonight is our private VIP countdown into 2027.',
+      curtainOpen: false,
+      dancing: true,
+      audioPlaying: false,
+      audioMode: 'synth',
+      uploadedAudioUrl: null,
+      uploadedAudioName: '',
+      voiceUrl: './Buji.mp3',
+      vaultFilter: 'ALL',
+      memories: createDefaultMemories(),
+      letterText:
+        'Dear Buji,\n\nI planned a whole neon party just to have you to myself at midnight — the first dance, the 2026 memory vault, the first glass, and the best seat for the fireworks.\n\nThank you for every laugh, every chaotic plan, and every quiet moment that made 2026 unforgettable. May 2027 treat you with main-character energy, soft mornings, and big wins.',
+      letterPhotos: [],
+      toastStage: 'idle',
+      toastCount: 3,
+      fireworksActive: true,
+    };
+
+    const activeObjectUrls = new Set();
+    function trackObjectUrl(file) {
+      const url = URL.createObjectURL(file);
+      activeObjectUrls.add(url);
+      return url;
+    }
+
+    let audioCtx = null;
+    let synthInterval = null;
+    let synthStep = 0;
+    const htmlAudio = new Audio();
+    htmlAudio.loop = true;
+
+    function showToast(message) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
       }
-      document.getElementById('btn-back').classList.toggle('hidden', currentStage === 1);
-    }
-
-    function goToStage(n) {
-      stopSlideshow();
-      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById('stage-' + n);
-      if (target) target.classList.add('active');
-      currentStage = n;
-      renderDots();
-      if (n === 3) { renderPhoto(); startSlideshow(); }
-      if (n !== 4) { const v = document.getElementById('reel-video'); if (v) v.pause(); }
-    }
-
-    function prevStage() { if (currentStage > 1) goToStage(currentStage - 1); }
-
-    function updateMusicUI() {
-      document.getElementById('music-pill').classList.toggle('music-playing', isMusicPlaying);
-      document.getElementById('btn-play').textContent = isMusicPlaying ? '⏸' : '▶';
-      document.getElementById('track-label').textContent = BGM_TRACKS[bgmIdx].label;
-    }
-
-    function startJourney() {
-      const bg = document.getElementById('bg-audio');
-      bg.play().then(() => {
-        isMusicPlaying = true;
-        updateMusicUI();
-      }).catch(() => {});
-      goToStage(2);
-    }
-
-    function toggleMusic() {
-      const bg = document.getElementById('bg-audio');
-      if (isMusicPlaying) {
-        bg.pause();
-        isMusicPlaying = false;
-      } else {
-        bg.play().then(() => {
-          isMusicPlaying = true;
-          updateMusicUI();
-        }).catch(() => showToast('Upload ' + BGM_TRACKS[bgmIdx].src.replace('./', '') + ' to GitHub'));
-      }
-      updateMusicUI();
-    }
-
-    function nextBgmTrack() {
-      const bg = document.getElementById('bg-audio');
-      bgmIdx = (bgmIdx + 1) % BGM_TRACKS.length;
-      bg.src = BGM_TRACKS[bgmIdx].src;
-      bg.load();
-      if (isMusicPlaying) {
-        bg.play().catch(() => showToast('Upload ' + BGM_TRACKS[bgmIdx].src.replace('./', '') + ' to GitHub'));
-      }
-      updateMusicUI();
-      showToast('Track: ' + BGM_TRACKS[bgmIdx].label);
-    }
-
-    function pauseBgmForMedia() {
-      const bg = document.getElementById('bg-audio');
-      if (isMusicPlaying && !bg.paused) {
-        resumeBgmAfterMedia = true;
-        bg.pause();
-        isMusicPlaying = false;
-        updateMusicUI();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
       }
     }
 
-    function resumeBgmAfterMediaStop() {
-      if (resumeBgmAfterMedia) {
-        resumeBgmAfterMedia = false;
-        const bg = document.getElementById('bg-audio');
-        bg.play().then(() => {
-          isMusicPlaying = true;
-          updateMusicUI();
-        }).catch(() => {});
-      }
-    }
+    function playSynthPulse() {
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const bassFreqs = [65.41, 65.41, 77.78, 87.31];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(bassFreqs[synthStep % bassFreqs.length], now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
 
-    function turnOnLights() {
-      document.getElementById('lights-card').classList.add('lights-on');
-      document.getElementById('bulb-icon').textContent = '💡✨';
-      document.getElementById('lights-sub').textContent = 'Lights are on! Welcome to our 2027 celebration.';
-      document.getElementById('btn-lights').style.display = 'none';
-      document.getElementById('btn-lights-next').style.display = 'inline-block';
-      showToast('Lights on! ✨');
-    }
-
-    function renderPhoto() {
-      const m = MEMORIES[photoIdx];
-      const box = document.getElementById('polaroid-media');
-      box.className = 'polaroid-media ' + FRAMES[photoIdx % FRAMES.length];
-      box.innerHTML = '';
-
-      const pngUrl = `./photo${m.num}.png`;
-      const jpgUrl = `./photo${m.num}.jpg`;
-
-      const bg = document.createElement('img');
-      bg.className = 'polaroid-bg';
-      bg.src = pngUrl;
-      bg.onerror = function () {
-        if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = jpgUrl; }
-        else this.remove();
-      };
-      box.appendChild(bg);
-
-      const img = document.createElement('img');
-      img.className = 'polaroid-photo';
-      img.src = pngUrl;
-      img.alt = m.caption;
-      img.onerror = function () {
-        if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = jpgUrl; }
-        else {
-          box.innerHTML = `<div class="polaroid-missing">Slot ${m.num} ready<br>Upload <strong>photo${m.num}.png</strong> or <strong>.jpg</strong></div>`;
+        if (synthStep % 2 === 0) {
+          const arp = [523.25, 659.25, 783.99, 987.77];
+          const pluck = audioCtx.createOscillator();
+          const pGain = audioCtx.createGain();
+          pluck.type = 'sine';
+          pluck.frequency.setValueAtTime(arp[(synthStep / 2) % arp.length], now);
+          pGain.gain.setValueAtTime(0.001, now);
+          pGain.gain.exponentialRampToValueAtTime(0.04, now + 0.015);
+          pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          pluck.connect(pGain).connect(audioCtx.destination);
+          pluck.start(now);
+          pluck.stop(now + 0.2);
         }
-      };
-      box.appendChild(img);
-
-      document.getElementById('polaroid-caption').textContent = m.caption;
-      document.getElementById('polaroid-count').textContent = `Memory ${m.num} of ${MEMORIES.length}`;
-      document.getElementById('polaroid').style.transform = `rotate(${photoIdx % 2 === 0 ? -1.2 : 1.2}deg)`;
-    }
-
-    function prevPhoto() { photoIdx = (photoIdx - 1 + MEMORIES.length) % MEMORIES.length; renderPhoto(); }
-    function nextPhoto() { photoIdx = (photoIdx + 1) % MEMORIES.length; renderPhoto(); }
-
-    function startSlideshow() {
-      stopSlideshow();
-      slideTimer = setInterval(nextPhoto, 3200);
-      document.getElementById('btn-slide').textContent = '⏸ Pause';
-    }
-    function stopSlideshow() {
-      if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
-      const b = document.getElementById('btn-slide');
-      if (b) b.textContent = '▶ Play';
-    }
-    function toggleSlideshow() { slideTimer ? stopSlideshow() : startSlideshow(); }
-
-    function switchVideo(idx) {
-      const v = document.getElementById('reel-video');
-      v.pause();
-      v.src = VIDEOS[idx].src;
-      v.load();
-      document.getElementById('video-caption').textContent = VIDEOS[idx].caption;
-      document.getElementById('tab-v1').className = idx === 0 ? 'clip-active' : 'clip-inactive';
-      document.getElementById('tab-v2').className = idx === 1 ? 'clip-active' : 'clip-inactive';
-      document.getElementById('tab-v3').className = idx === 2 ? 'clip-active' : 'clip-inactive';
-    }
-
-    // Auto-pause BGM while MP4 plays, resume when paused/ended
-    const reelVideo = document.getElementById('reel-video');
-    if (reelVideo) {
-      reelVideo.addEventListener('play', pauseBgmForMedia);
-      reelVideo.addEventListener('pause', resumeBgmAfterMediaStop);
-      reelVideo.addEventListener('ended', resumeBgmAfterMediaStop);
-    }
-
-    function pullNote() {
-      jarIdx = (jarIdx + 1) % JAR_NOTES.length;
-      document.getElementById('jar-idx').textContent = `Note #${jarIdx + 1} of ${JAR_NOTES.length}`;
-      document.getElementById('jar-text').textContent = `"${JAR_NOTES[jarIdx]}"`;
-    }
-
-    function toggleVoice() {
-      const v = document.getElementById('voice-audio');
-      const l = document.getElementById('reel-l');
-      const r = document.getElementById('reel-r');
-      const btn = document.getElementById('btn-voice');
-      const status = document.getElementById('voice-status');
-      if (isVoicePlaying) {
-        v.pause();
-        isVoicePlaying = false;
-        l.classList.remove('spin');
-        r.classList.remove('spin');
-        btn.textContent = '▶';
-        status.textContent = 'Paused';
-        resumeBgmAfterMediaStop();
-      } else {
-        pauseBgmForMedia();
-        v.play().then(() => {
-          isVoicePlaying = true;
-          l.classList.add('spin');
-          r.classList.add('spin');
-          btn.textContent = '⏸';
-          status.textContent = 'Playing...';
-        }).catch(() => showToast('Upload Buji.mp3 to GitHub'));
+        synthStep++;
+      } catch (err) {
+        console.warn('Synth pulse error:', err);
       }
-      v.onended = () => {
-        isVoicePlaying = false;
-        l.classList.remove('spin');
-        r.classList.remove('spin');
-        btn.textContent = '▶';
-        status.textContent = 'Tap play to replay';
-        resumeBgmAfterMediaStop();
-      };
     }
 
-    function openCarpet() {
-      document.getElementById('carpet-box').classList.add('opened');
-      showToast('Cheers to 2027, Buji! 🥂✨');
+    async function toggleAudio(forceState) {
+      const targetPlay = typeof forceState === 'boolean' ? forceState : !state.audioPlaying;
+      if (!targetPlay) {
+        state.audioPlaying = false;
+        clearInterval(synthInterval);
+        synthInterval = null;
+        htmlAudio.pause();
+        syncAudioUI();
+        return;
+      }
+
+      const candidateSrc = state.audioMode === 'uploaded' && state.uploadedAudioUrl ? state.uploadedAudioUrl : './song.mp3';
+      try {
+        htmlAudio.src = candidateSrc;
+        await htmlAudio.play();
+        state.audioPlaying = true;
+        clearInterval(synthInterval);
+        syncAudioUI();
+        return;
+      } catch {
+        // Fallback to Web Audio synth when local song.mp3 is not present
+      }
+
+      ensureAudioContext();
+      state.audioPlaying = true;
+      clearInterval(synthInterval);
+      playSynthPulse();
+      synthInterval = setInterval(playSynthPulse, 340);
+      syncAudioUI();
     }
 
-    function startCountdown() {
-      const target = new Date('2027-01-01T00:00:00+05:30').getTime();
-      const tick = () => {
-        const diff = Math.max(0, target - Date.now());
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor(diff / 3600000) % 24;
-        const m = Math.floor(diff / 60000) % 60;
-        const s = Math.floor(diff / 1000) % 60;
-        const pad = n => String(n).padStart(2, '0');
-        document.getElementById('cd-d').textContent = pad(d);
-        document.getElementById('cd-h').textContent = pad(h);
-        document.getElementById('cd-m').textContent = pad(m);
-        document.getElementById('cd-s').textContent = pad(s);
-      };
-      tick();
-      setInterval(tick, 1000);
+    function syncAudioUI() {
+      const icon = document.getElementById('quickAudioIcon');
+      const label = document.getElementById('quickAudioLabel');
+      if (icon) icon.textContent = state.audioPlaying ? '❚❚' : '▶';
+      if (label) {
+        label.textContent = state.audioPlaying
+          ? (state.audioMode === 'uploaded' ? 'MP3 Playing' : 'Synth On')
+          : (state.audioMode === 'uploaded' ? 'Play MP3' : 'Synth Beat');
+      }
     }
 
-    renderDots();
-    updateMusicUI();
-    startCountdown();
+    let fireworksRaf = null;
+    let fireworksResizeHandler = null;
+
+    function stopFireworks() {
+      if (fireworksRaf) cancelAnimationFrame(fireworksRaf);
+      fireworksRaf = null;
+      if (fireworksResizeHandler) window.removeEventListener('resize', fireworksResizeHandler);
+      fireworksResizeHandler = null;
+    }
+
+    function startFireworks() {
+      stopFireworks();
+      const canvas = document.getElementById('fireworksCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const particles = [];
+      const colors = ['#f472b6', '#c084fc', '#38bdf8', '#facc15', '#a855f7', '#fb7185'];
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width));
+        canvas.height = Math.max(1, Math.floor(rect.height));
+      }
+      resize();
+      fireworksResizeHandler = resize;
+      window.addEventListener('resize', resize);
+
+      function burst(x, y) {
+        const count = 38;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = 1.6 + Math.random() * 4.4;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.015,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: 1.8 + Math.random() * 2.4,
+          });
+        }
+      }
+
+      burst(canvas.width * 0.25, canvas.height * 0.3);
+      burst(canvas.width * 0.75, canvas.height * 0.28);
+
+      let tick = 0;
+      function loop() {
+        ctx.fillStyle = 'rgba(11, 5, 23, 0.22)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (state.fireworksActive && tick % 46 === 0) {
+          burst(canvas.width * (0.15 + Math.random() * 0.7), canvas.height * (0.15 + Math.random() * 0.38));
+        }
+        tick++;
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        fireworksRaf = requestAnimationFrame(loop);
+      }
+      fireworksRaf = requestAnimationFrame(loop);
+    }
+
+    function renderStepper() {
+      const container = document.getElementById('stepperContainer');
+      container.innerHTML = STEPS.map((step) => {
+        const active = step.id === state.currentStep;
+        const done = step.id < state.currentStep;
+        return `
+          <button
+            type="button"
+            data-step="${step.id}"
+            class="step-pill px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
+              active
+                ? 'bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow-md shadow-fuchsia-600/30'
+                : done
+                  ? 'bg-purple-900/50 text-purple-200 border border-purple-500/30 hover:bg-purple-800/60'
+                  : 'bg-purple-950/50 text-purple-400 border border-purple-500/15 hover:text-purple-200'
+            }"
+          >
+            <span>${step.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.step-pill').forEach((btn) => {
+        btn.addEventListener('click', () => goToStep(Number(btn.dataset.step)));
+      });
+
+      document.getElementById('stepCounterText').textContent = `Step ${state.currentStep} of ${STEPS.length} · ${STEPS[state.currentStep - 1].label}`;
+      document.getElementById('prevStepBtn').disabled = state.currentStep === 1;
+      document.getElementById('nextStepBtn').disabled = state.currentStep === STEPS.length;
+      document.getElementById('headerTitle').textContent = `${state.recipient}’s 2027 Midnight Experience`;
+    }
+
+    function goToStep(stepNum) {
+      const clamped = Math.max(1, Math.min(STEPS.length, stepNum));
+      state.currentStep = clamped;
+      stopFireworks();
+      renderStepper();
+      renderStage();
+      if (clamped === 6) requestAnimationFrame(startFireworks);
+    }
+
+    function renderStage() {
+      const stage = document.getElementById('stageContainer');
+      switch (state.currentStep) {
+        case 1: stage.innerHTML = renderStep1Invite(); bindStep1(); break;
+        case 2: stage.innerHTML = renderStep2DanceFloor(); bindStep2(); break;
+        case 3: stage.innerHTML = renderStep3MemoryVault(); bindStep3(); break;
+        case 4: stage.innerHTML = renderStep4Letter(); bindStep4(); break;
+        case 5: stage.innerHTML = renderStep5Toast(); bindStep5(); break;
+        case 6: stage.innerHTML = renderStep6Finale(); bindStep6(); break;
+        case 7: stage.innerHTML = renderStep7Studio(); bindStep7(); break;
+      }
+    }
+
+    function renderStep1Invite() {
+      const open = state.curtainOpen;
+      return `
+        <div class="relative flex-1 flex items-center justify-center p-6 sm:p-12 overflow-hidden">
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-1/2 z-20 curtain-panel border-r border-fuchsia-400/30 ${open ? 'curtain-open-left' : ''}"></div>
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-1/2 z-20 curtain-panel border-l border-fuchsia-400/30 ${open ? 'curtain-open-right' : ''}"></div>
+          <div class="relative z-10 max-w-xl w-full text-center space-y-6 rounded-3xl p-7 sm:p-10 bg-[#190b30]/90 border border-fuchsia-400/30 shadow-2xl">
+            <p class="text-xs uppercase tracking-[0.28em] text-fuchsia-300 font-semibold">VIP Neon Access</p>
+            <div class="text-5xl sm:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-fuchsia-400 to-purple-400 bg-clip-text text-transparent neon-text">2027</div>
+            <div class="space-y-2">
+              <h2 class="text-2xl sm:text-3xl font-bold text-white">You’re Invited, ${escapeHtml(state.recipient)}!</h2>
+              <p class="text-sm sm:text-base text-purple-200/90 leading-relaxed">${escapeHtml(state.partyNote)}</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+              <div class="rounded-2xl bg-purple-950/70 border border-purple-400/20 p-3.5">
+                <p class="text-[10px] uppercase tracking-wider text-purple-400">When</p>
+                <p class="text-xs sm:text-sm font-semibold text-white mt-0.5">${escapeHtml(state.partyDate)}</p>
+              </div>
+              <div class="rounded-2xl bg-purple-950/70 border border-purple-400/20 p-3.5">
+                <p class="text-[10px] uppercase tracking-wider text-purple-400">Where</p>
+                <p class="text-xs sm:text-sm font-semibold text-white mt-0.5">${escapeHtml(state.location)}</p>
+              </div>
+              <div class="rounded-2xl bg-purple-950/70 border border-purple-400/20 p-3.5">
+                <p class="text-[10px] uppercase tracking-wider text-purple-400">Dress Code</p>
+                <p class="text-xs sm:text-sm font-semibold text-white mt-0.5">${escapeHtml(state.dressCode)}</p>
+              </div>
+            </div>
+            <p class="text-xs text-purple-300">Host: <span class="font-script text-base text-fuchsia-300 ml-1">${escapeHtml(state.sender)}</span></p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button id="toggleCurtainBtn" type="button" class="px-6 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-fuchsia-600 to-violet-600 hover:from-fuchsia-500 hover:to-violet-500 text-white shadow-lg shadow-fuchsia-600/30 transition">
+                ${open ? 'Close Velvet Curtain' : 'Pull Back Curtain & Enter'}
+              </button>
+              <button id="enterDanceBtn" type="button" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-purple-950/80 hover:bg-purple-900 border border-purple-400/30 text-purple-100 transition">
+                Go to Dance Floor →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindStep1() {
+      document.getElementById('toggleCurtainBtn')?.addEventListener('click', () => { state.curtainOpen = !state.curtainOpen; renderStage(); });
+      document.getElementById('enterDanceBtn')?.addEventListener('click', () => { state.curtainOpen = true; goToStep(2); });
+    }
+
+    function renderStep2DanceFloor() {
+      const pausedClass = state.dancing ? '' : 'paused-anim';
+      return `
+        <div class="flex-1 flex flex-col justify-between p-5 sm:p-8 relative overflow-hidden">
+          <div class="text-center space-y-1 z-10">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-fuchsia-300 font-semibold">One Floor · Two Party Hats</span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-white neon-text">I saved you the first dance, ${escapeHtml(state.recipient)}.</h2>
+            <p class="font-script text-2xl sm:text-3xl text-fuchsia-300 pt-1">${escapeHtml(state.sender)} &amp; ${escapeHtml(state.recipient)}</p>
+          </div>
+          <div class="relative my-8 flex items-end justify-center gap-8 sm:gap-16 z-10">
+            <div class="flex flex-col items-center avatar-dance-a ${pausedClass}">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 border-4 border-fuchsia-400 flex items-center justify-center text-4xl sm:text-5xl shadow-xl shadow-fuchsia-500/30 relative">
+                <span class="absolute -top-6 text-3xl -rotate-12">🎉</span>😎
+              </div>
+              <span class="mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/90 border border-purple-400/30 text-purple-100">${escapeHtml(state.sender)}</span>
+            </div>
+            <div class="flex flex-col items-center avatar-dance-b ${pausedClass}">
+              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-pink-400 to-violet-600 border-4 border-cyan-300 flex items-center justify-center text-4xl sm:text-5xl shadow-xl shadow-cyan-400/30 relative">
+                <span class="absolute -top-6 text-3xl rotate-12">🥳</span>✨
+              </div>
+              <span class="mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/90 border border-cyan-300/30 text-cyan-100">${escapeHtml(state.recipient)}</span>
+            </div>
+          </div>
+          <div class="h-24 -mx-5 sm:-mx-8 -mb-5 sm:-mb-8 grid-floor border-t border-fuchsia-500/30 opacity-80"></div>
+          <div class="relative z-10 mt-6 rounded-2xl bg-[#190c30]/90 border border-purple-400/25 p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="toggleDanceBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-fuchsia-600 hover:bg-fuchsia-500 text-white transition">${state.dancing ? 'Pause Dance' : 'Resume Dance'}</button>
+              <button id="danceAudioBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-900/80 hover:bg-purple-800 border border-purple-400/30 text-purple-100 transition">${state.audioPlaying ? 'Stop Music' : 'Play Music'}</button>
+              <label class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-950/90 hover:bg-indigo-900 border border-cyan-400/30 text-cyan-200 cursor-pointer transition">
+                Upload MP3
+                <input id="danceMp3Input" type="file" accept="audio/*" class="hidden" />
+              </label>
+            </div>
+            <div class="text-xs text-purple-300">
+              Track: <span class="font-semibold text-white">${state.audioMode === 'uploaded' && state.uploadedAudioName ? escapeHtml(state.uploadedAudioName) : 'song.mp3 / Synth'}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindStep2() {
+      document.getElementById('toggleDanceBtn')?.addEventListener('click', () => { state.dancing = !state.dancing; renderStage(); });
+      document.getElementById('danceAudioBtn')?.addEventListener('click', async () => { await toggleAudio(); renderStage(); });
+      document.getElementById('danceMp3Input')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        state.uploadedAudioUrl = trackObjectUrl(file);
+        state.uploadedAudioName = file.name;
+        state.audioMode = 'uploaded';
+        await toggleAudio(true);
+        showToast(`Loaded "${file.name}" for this session.`);
+        renderStage();
+      });
+    }
+
+    function renderStep3MemoryVault() {
+      const filtered = state.memories.filter((m) => {
+        if (state.vaultFilter === 'MEDIA') return Boolean(m.mediaUrl);
+        if (state.vaultFilter === 'NOTES') return !m.mediaUrl;
+        return true;
+      });
+      const mediaCount = state.memories.filter((m) => Boolean(m.mediaUrl)).length;
+
+      return `
+        <div class="p-5 sm:p-8 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-fuchsia-300 font-semibold">The Photo Booth · 12 Months</p>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Whole-Year 2026 Memory Vault</h2>
+              <p class="text-xs sm:text-sm text-purple-300 mt-1">${mediaCount} of 12 months have custom uploads. Unset slots auto-check <code>photo1.png</code>–<code>photo12.png</code> (and <code>.jpg</code>) on GitHub Pages.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${['ALL', 'MEDIA', 'NOTES'].map((f) => `
+                <button type="button" data-filter="${f}" class="vault-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+                  state.vaultFilter === f ? 'bg-fuchsia-600 text-white' : 'bg-purple-950/70 text-purple-300 border border-purple-400/20 hover:text-white'
+                }">${f === 'ALL' ? 'All 12 Months' : f === 'MEDIA' ? 'With Photos/MP4' : 'Notes Only'}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.map((m) => {
+              const slot = m.monthIndex + 1;
+              return `
+                <article class="rounded-2xl bg-[#190c30]/90 border border-purple-400/25 overflow-hidden flex flex-col justify-between group hover:border-fuchsia-400/60 transition">
+                  <div>
+                    <div class="relative h-44 bg-[#0d061a] flex items-center justify-center cursor-pointer overflow-hidden" data-open-lightbox="${m.monthIndex}">
+                      ${
+                        m.mediaUrl && m.mediaType === 'video'
+                          ? `<video src="${m.mediaUrl}" class="w-full h-full object-cover" muted playsinline preload="metadata"></video>`
+                          : m.mediaUrl
+                            ? `<img src="${m.mediaUrl}" alt="${escapeHtml(m.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
+                            : `<img src="./photo${slot}.png" alt="${escapeHtml(m.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='./photo${slot}.jpg';}else{this.outerHTML='<div class=\\'text-center px-4 space-y-1\\'><div class=\\'text-3xl opacity-75\\'>🎞️</div><p class=\\'text-xs text-purple-300 font-medium\\'>${escapeHtml(m.month)} 2026</p><p class=\\'text-[11px] text-purple-400\\'>Upload photo${slot}.png or add below</p></div>';}" />`
+                      }
+                      <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-black/65 text-fuchsia-200 border border-fuchsia-400/30">${m.mediaType ? m.mediaType.toUpperCase() : m.tag}</span>
+                    </div>
+                    <div class="p-4 space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-bold text-white text-sm">${escapeHtml(m.title)}</h3>
+                        <button type="button" data-open-lightbox="${m.monthIndex}" class="text-[11px] font-semibold text-cyan-300 hover:underline">View</button>
+                      </div>
+                      <textarea data-caption-month="${m.monthIndex}" rows="2" class="w-full rounded-xl bg-black/35 border border-purple-500/25 px-3 py-2 text-xs text-purple-100 focus:outline-none focus:border-fuchsia-400 resize-none" placeholder="Write a memory for ${escapeHtml(m.month)}...">${escapeHtml(m.caption)}</textarea>
+                    </div>
+                  </div>
+                  <div class="px-4 pb-4 flex items-center justify-between gap-2">
+                    <label class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-semibold bg-purple-900/70 hover:bg-purple-800 text-purple-100 cursor-pointer transition">
+                      Upload Photo / MP4
+                      <input type="file" accept="image/*,video/mp4,video/*" data-upload-month="${m.monthIndex}" class="hidden" />
+                    </label>
+                    ${m.mediaUrl ? `<button type="button" data-clear-month="${m.monthIndex}" class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-500/30">Clear</button>` : ''}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindStep3() {
+      document.querySelectorAll('.vault-filter-btn').forEach((btn) => btn.addEventListener('click', () => { state.vaultFilter = btn.dataset.filter; renderStage(); }));
+      document.querySelectorAll('[data-caption-month]').forEach((ta) => ta.addEventListener('input', (e) => { state.memories[Number(e.target.dataset.captionMonth)].caption = e.target.value; }));
+      document.querySelectorAll('[data-upload-month]').forEach((input) => input.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const idx = Number(e.target.dataset.uploadMonth);
+        const isVideo = file.type.startsWith('video/');
+        state.memories[idx].mediaUrl = trackObjectUrl(file);
+        state.memories[idx].mediaType = isVideo ? 'video' : 'image';
+        state.memories[idx].mediaName = file.name;
+        showToast(`Added ${isVideo ? 'video' : 'photo'} to ${state.memories[idx].month}.`);
+        renderStage();
+      }));
+      document.querySelectorAll('[data-clear-month]').forEach((btn) => btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.clearMonth);
+        state.memories[idx].mediaUrl = null;
+        state.memories[idx].mediaType = null;
+        state.memories[idx].mediaName = '';
+        renderStage();
+      }));
+      document.querySelectorAll('[data-open-lightbox]').forEach((el) => el.addEventListener('click', () => openLightbox(state.memories[Number(el.dataset.openLightbox)])));
+    }
+
+    function openLightbox(memory) {
+      const modal = document.getElementById('lightboxModal');
+      const slot = memory.monthIndex + 1;
+      document.getElementById('lightboxTitle').textContent = memory.title;
+      document.getElementById('lightboxMeta').textContent = memory.mediaName ? `${memory.mediaType?.toUpperCase()} · ${memory.mediaName}` : `GitHub slot: photo${slot}.png / .jpg`;
+      document.getElementById('lightboxCaption').textContent = memory.caption;
+      const mediaBox = document.getElementById('lightboxMedia');
+      if (memory.mediaUrl && memory.mediaType === 'video') {
+        mediaBox.innerHTML = `<video src="${memory.mediaUrl}" class="w-full max-h-[60vh] object-contain" controls autoplay playsinline></video>`;
+      } else if (memory.mediaUrl) {
+        mediaBox.innerHTML = `<img src="${memory.mediaUrl}" alt="${escapeHtml(memory.title)}" class="w-full max-h-[60vh] object-contain" />`;
+      } else {
+        mediaBox.innerHTML = `<img src="./photo${slot}.png" alt="${escapeHtml(memory.title)}" class="w-full max-h-[60vh] object-contain" onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='./photo${slot}.jpg';}else{this.outerHTML='<div class=\\'py-16 px-6 text-center text-purple-300 text-sm\\'>No photo or MP4 attached for ${escapeHtml(memory.month)} yet.</div>';}" />`;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderStep4Letter() {
+      const stripPhotos = state.letterPhotos.length
+        ? state.letterPhotos
+        : state.memories.filter((m) => m.mediaType === 'image' && m.mediaUrl).slice(0, 3);
+
+      return `
+        <div class="p-5 sm:p-8 flex-1 flex flex-col justify-center">
+          <div class="max-w-4xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 rounded-3xl bg-[#190b30]/90 border border-fuchsia-400/30 p-6 sm:p-8 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-[0.22em] text-fuchsia-300 font-semibold">2027 · Before The Clock Strikes</span>
+                <label class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-900/70 hover:bg-purple-800 text-purple-100 cursor-pointer">
+                  + Strip Photos
+                  <input id="letterPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+                </label>
+              </div>
+              <textarea id="letterTextarea" rows="10" class="w-full rounded-2xl bg-black/35 border border-purple-400/25 p-4 text-sm sm:text-base text-purple-50 leading-relaxed focus:outline-none focus:border-fuchsia-400">${escapeHtml(state.letterText)}</textarea>
+              <div class="flex items-center justify-between pt-2">
+                <p class="font-script text-2xl text-fuchsia-300">Happy New Year, ${escapeHtml(state.sender)}</p>
+                <button id="toToastBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white">It’s almost midnight →</button>
+              </div>
+            </div>
+            <div class="lg:col-span-4 rounded-3xl bg-[#140927]/90 border border-purple-400/25 p-4 space-y-3">
+              <p class="text-xs font-semibold text-purple-300 uppercase tracking-wider text-center">Photo Strip</p>
+              ${
+                stripPhotos.length
+                  ? stripPhotos.map((p) => `<div class="rounded-2xl overflow-hidden border border-white/10 bg-black/40 h-32"><img src="${p.mediaUrl || p.url}" alt="Memory strip" class="w-full h-full object-cover" /></div>`).join('')
+                  : [1, 2, 3].map((n) => `<div class="rounded-2xl overflow-hidden border border-dashed border-purple-400/30 bg-purple-950/60 h-28 flex items-center justify-center"><img src="./photo${n}.png" alt="Frame 0${n}" class="w-full h-full object-cover" onerror="if(!this.dataset.jpg){this.dataset.jpg='1';this.src='./photo${n}.jpg';}else{this.outerHTML='<span class=\\'text-xs text-purple-300\\'>Frame 0${n}</span>';}" /></div>`).join('')
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindStep4() {
+      document.getElementById('letterTextarea')?.addEventListener('input', (e) => { state.letterText = e.target.value; });
+      document.getElementById('letterPhotoInput')?.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []).slice(0, 3);
+        if (!files.length) return;
+        state.letterPhotos = files.map((f) => ({ url: trackObjectUrl(f), name: f.name }));
+        showToast(`Updated photo strip with ${files.length} photo(s).`);
+        renderStage();
+      });
+      document.getElementById('toToastBtn')?.addEventListener('click', () => goToStep(5));
+    }
+
+    function renderStep5Toast() {
+      const pouring = state.toastStage === 'pouring';
+      const counting = state.toastStage === 'counting';
+      const cheered = state.toastStage === 'cheered';
+      const fillHeight = pouring || counting || cheered ? 'h-24' : 'h-2';
+      return `
+        <div class="p-6 sm:p-10 flex-1 flex flex-col items-center justify-between relative overflow-hidden">
+          <div class="text-center space-y-1 z-10">
+            <p class="text-xs uppercase tracking-[0.25em] text-cyan-300 font-semibold">11:59 PM · Midnight Pour</p>
+            <h2 class="text-2xl sm:text-4xl font-bold text-white neon-text">${cheered ? `Bottoms up, ${escapeHtml(state.recipient)}!` : counting ? `Countdown: ${state.toastCount}` : 'First glass, poured for you.'}</h2>
+          </div>
+          <div class="relative my-8 flex flex-col items-center w-full max-w-lg">
+            <div class="text-5xl sm:text-6xl mb-4 ${pouring ? 'bottle-pour' : ''}">🍾</div>
+            <div class="flex items-end justify-center gap-10 sm:gap-16">
+              <div class="flex flex-col items-center">
+                <div class="w-16 h-28 rounded-b-full border-2 border-purple-200/60 bg-white/5 relative overflow-hidden flex items-end"><div class="w-full ${fillHeight} transition-all duration-1000 bg-gradient-to-t from-amber-400 via-yellow-200 to-white/80"></div></div>
+                <div class="w-1 h-10 bg-purple-200/50"></div><div class="w-14 h-2 rounded-full bg-purple-200/50"></div>
+                <span class="text-xs text-purple-300 mt-2">${escapeHtml(state.sender)}</span>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="w-16 h-28 rounded-b-full border-2 border-fuchsia-300/70 bg-white/5 relative overflow-hidden flex items-end"><div class="w-full ${fillHeight} transition-all duration-1000 bg-gradient-to-t from-fuchsia-400 via-amber-200 to-white/80"></div></div>
+                <div class="w-1 h-10 bg-fuchsia-200/50"></div><div class="w-14 h-2 rounded-full bg-fuchsia-200/50"></div>
+                <span class="text-xs text-fuchsia-200 mt-2">${escapeHtml(state.recipient)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 z-10">
+            <button id="startToastBtn" type="button" class="px-6 py-3 rounded-2xl font-semibold text-sm bg-gradient-to-r from-amber-400 via-fuchsia-500 to-purple-600 text-slate-950 hover:brightness-110 transition shadow-lg">${cheered ? 'Pour Again' : 'Pour & 3-2-1 Cheers'}</button>
+            <button id="toFinaleBtn" type="button" class="px-5 py-3 rounded-2xl font-semibold text-sm bg-purple-950/80 hover:bg-purple-900 border border-purple-400/30 text-white transition">Rooftop Fireworks →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindStep5() {
+      document.getElementById('startToastBtn')?.addEventListener('click', () => {
+        state.toastStage = 'pouring'; state.toastCount = 3; renderStage();
+        setTimeout(() => {
+          if (state.currentStep !== 5) return;
+          state.toastStage = 'counting'; renderStage();
+          const timer = setInterval(() => {
+            if (state.currentStep !== 5) { clearInterval(timer); return; }
+            if (state.toastCount > 1) { state.toastCount--; renderStage(); }
+            else { clearInterval(timer); state.toastStage = 'cheered'; showToast(`Cheers to 2027, ${state.recipient}!`); renderStage(); }
+          }, 800);
+        }, 1200);
+      });
+      document.getElementById('toFinaleBtn')?.addEventListener('click', () => goToStep(6));
+    }
+
+    function renderStep6Finale() {
+      return `
+        <div class="relative flex-1 min-h-[520px] flex flex-col items-center justify-between p-6 sm:p-10 overflow-hidden">
+          <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+          <div class="relative z-10 text-center space-y-2 mt-2">
+            <p class="text-xs uppercase tracking-[0.28em] text-cyan-300 font-semibold">Midnight Unlocked</p>
+            <h2 class="text-3xl sm:text-6xl font-extrabold text-white neon-text">Happy New Year, <span class="font-script text-fuchsia-300">${escapeHtml(state.recipient)}</span>!</h2>
+            <p class="text-sm sm:text-lg text-purple-100 max-w-xl mx-auto">Big laughs. Main character days. 2027 is your happy era.</p>
+          </div>
+          <div class="relative z-10 w-full max-w-md rounded-3xl bg-[#180b30]/90 border border-fuchsia-400/35 p-3 backdrop-blur-md shadow-xl space-y-2">
+            <div class="flex gap-1.5">
+              <button type="button" data-clip="./video.mp4" class="reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-fuchsia-600 text-white">Clip 1</button>
+              <button type="button" data-clip="./video2.mp4" class="reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-purple-950/80 text-purple-200 border border-purple-400/25">Clip 2</button>
+              <button type="button" data-clip="./video3.mp4" class="reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-purple-950/80 text-purple-200 border border-purple-400/25">Clip 3</button>
+            </div>
+            <video id="finaleReelVideo" src="./video.mp4" controls playsinline preload="metadata" class="w-full max-h-48 rounded-2xl bg-black object-contain"></video>
+          </div>
+          <div class="relative z-10 flex flex-wrap items-center justify-center gap-3">
+            <button id="toggleFireworksBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-purple-950/85 hover:bg-purple-900 border border-purple-400/35 text-white transition">${state.fireworksActive ? 'Pause Fireworks' : 'Launch Fireworks'}</button>
+            <button id="replayFromStartBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-fuchsia-600 to-cyan-500 text-slate-950 font-bold transition">Replay From Step 1</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindStep6() {
+      const vid = document.getElementById('finaleReelVideo');
+      vid?.addEventListener('play', () => { if (state.audioPlaying) { htmlAudio.pause(); clearInterval(synthInterval); } });
+      document.querySelectorAll('.reel-clip-btn').forEach((btn) => btn.addEventListener('click', () => {
+        document.querySelectorAll('.reel-clip-btn').forEach((b) => { b.className = 'reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-purple-950/80 text-purple-200 border border-purple-400/25'; });
+        btn.className = 'reel-clip-btn flex-1 py-1.5 rounded-xl text-xs font-semibold bg-fuchsia-600 text-white';
+        if (vid) { vid.pause(); vid.src = btn.dataset.clip; vid.load(); }
+      }));
+      document.getElementById('toggleFireworksBtn')?.addEventListener('click', () => { state.fireworksActive = !state.fireworksActive; renderStage(); requestAnimationFrame(startFireworks); });
+      document.getElementById('replayFromStartBtn')?.addEventListener('click', () => { state.curtainOpen = false; goToStep(1); });
+    }
+
+    function renderStep7Studio() {
+      return `
+        <div class="p-5 sm:p-8 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-fuchsia-300 font-semibold">Personalization Hub</p>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white">Media &amp; Customization Studio</h2>
+            </div>
+            <div class="rounded-2xl bg-amber-500/10 border border-amber-400/30 px-4 py-2.5 text-xs text-amber-200 max-w-md">
+              <strong>GitHub Pages:</strong> Commit <code>photo1.png</code>–<code>photo20.png</code> (or <code>.jpg</code>), <code>video.mp4</code>–<code>video3.mp4</code>, <code>song.mp3</code>, and <code>Buji.mp3</code> next to <code>index.html</code>. Local uploads also work in-session.
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="space-y-1.5 text-xs font-semibold text-purple-200">Recipient Name<input id="cfgRecipient" type="text" value="${escapeHtml(state.recipient)}" class="w-full rounded-xl bg-black/40 border border-purple-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
+            <label class="space-y-1.5 text-xs font-semibold text-purple-200">Sender / Host Name<input id="cfgSender" type="text" value="${escapeHtml(state.sender)}" class="w-full rounded-xl bg-black/40 border border-purple-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
+            <label class="space-y-1.5 text-xs font-semibold text-purple-200">Location<input id="cfgLocation" type="text" value="${escapeHtml(state.location)}" class="w-full rounded-xl bg-black/40 border border-purple-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
+            <label class="space-y-1.5 text-xs font-semibold text-purple-200">Dress Code<input id="cfgDressCode" type="text" value="${escapeHtml(state.dressCode)}" class="w-full rounded-xl bg-black/40 border border-purple-400/30 px-3.5 py-2.5 text-sm text-white" /></label>
+            <label class="md:col-span-2 space-y-1.5 text-xs font-semibold text-purple-200">Party Invite Note<textarea id="cfgPartyNote" rows="2" class="w-full rounded-xl bg-black/40 border border-purple-400/30 px-3.5 py-2.5 text-sm text-white">${escapeHtml(state.partyNote)}</textarea></label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="rounded-2xl bg-[#190c30]/90 border border-purple-400/25 p-4 cursor-pointer hover:border-fuchsia-400/60 transition block">
+              <p class="text-sm font-bold text-white">Bulk Photos / MP4s</p>
+              <p class="text-xs text-purple-300 mt-1">Assigns sequentially across 2026 months.</p>
+              <input id="bulkMediaInput" type="file" accept="image/*,video/*" multiple class="hidden" />
+            </label>
+            <label class="rounded-2xl bg-[#190c30]/90 border border-purple-400/25 p-4 cursor-pointer hover:border-cyan-400/60 transition block">
+              <p class="text-sm font-bold text-white">Party MP3 Audio</p>
+              <p class="text-xs text-purple-300 mt-1">${state.uploadedAudioName ? escapeHtml(state.uploadedAudioName) : 'Upload MP3 for Dance Floor.'}</p>
+              <input id="studioMp3Input" type="file" accept="audio/*" class="hidden" />
+            </label>
+            <div class="rounded-2xl bg-[#190c30]/90 border border-purple-400/25 p-4 flex flex-col justify-between gap-2">
+              <p class="text-sm font-bold text-white">Config JSON</p>
+              <div class="flex items-center gap-2">
+                <button id="exportJsonBtn" type="button" class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold bg-fuchsia-600 hover:bg-fuchsia-500 text-white">Export</button>
+                <label class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-semibold bg-purple-900 hover:bg-purple-800 text-white cursor-pointer">Import<input id="importJsonInput" type="file" accept="application/json" class="hidden" /></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindStep7() {
+      const bindField = (id, key) => document.getElementById(id)?.addEventListener('input', (e) => { state[key] = e.target.value; renderStepper(); });
+      bindField('cfgRecipient', 'recipient');
+      bindField('cfgSender', 'sender');
+      bindField('cfgLocation', 'location');
+      bindField('cfgDressCode', 'dressCode');
+      bindField('cfgPartyNote', 'partyNote');
+
+      document.getElementById('bulkMediaInput')?.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        files.slice(0, 12).forEach((file, i) => {
+          const isVideo = file.type.startsWith('video/');
+          state.memories[i].mediaUrl = trackObjectUrl(file);
+          state.memories[i].mediaType = isVideo ? 'video' : 'image';
+          state.memories[i].mediaName = file.name;
+        });
+        showToast(`Assigned ${Math.min(files.length, 12)} file(s) across 2026 months.`);
+        renderStage();
+      });
+
+      document.getElementById('studioMp3Input')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        state.uploadedAudioUrl = trackObjectUrl(file);
+        state.uploadedAudioName = file.name;
+        state.audioMode = 'uploaded';
+        await toggleAudio(true);
+        showToast(`Loaded MP3: ${file.name}`);
+        renderStage();
+      });
+
+      document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
+        const payload = {
+          recipient: state.recipient, sender: state.sender, partyDate: state.partyDate,
+          location: state.location, dressCode: state.dressCode, partyNote: state.partyNote, letterText: state.letterText,
+          memories: state.memories.map(({ monthIndex, month, title, caption, tag }) => ({ monthIndex, month, title, caption, tag })),
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${(state.recipient || 'buji').toLowerCase()}-2027-config.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Exported customization JSON.');
+      });
+
+      document.getElementById('importJsonInput')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (parsed.recipient) state.recipient = String(parsed.recipient);
+          if (parsed.sender) state.sender = String(parsed.sender);
+          if (parsed.location) state.location = String(parsed.location);
+          if (parsed.dressCode) state.dressCode = String(parsed.dressCode);
+          if (parsed.partyNote) state.partyNote = String(parsed.partyNote);
+          if (parsed.letterText) state.letterText = String(parsed.letterText);
+          if (Array.isArray(parsed.memories)) {
+            parsed.memories.forEach((item, i) => {
+              if (state.memories[i] && item) {
+                if (typeof item.caption === 'string') state.memories[i].caption = item.caption;
+                if (typeof item.title === 'string') state.memories[i].title = item.title;
+              }
+            });
+          }
+          renderStepper(); renderStage(); showToast('Imported customization JSON.');
+        } catch {
+          showToast('Invalid JSON file.');
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+    }
+
+    document.getElementById('prevStepBtn').addEventListener('click', () => goToStep(state.currentStep - 1));
+    document.getElementById('nextStepBtn').addEventListener('click', () => goToStep(state.currentStep + 1));
+    document.getElementById('jumpStudioBtn').addEventListener('click', () => goToStep(7));
+    document.getElementById('quickAudioBtn').addEventListener('click', () => toggleAudio());
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      document.getElementById('lightboxMedia').innerHTML = '';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowRight') goToStep(state.currentStep + 1);
+      if (e.key === 'ArrowLeft') goToStep(state.currentStep - 1);
+    });
+
+    renderStepper(); renderStage(); syncAudioUI();
   </script>
 </body>
 </html>
