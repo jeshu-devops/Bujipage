@@ -75,6 +75,8 @@
         linear-gradient(to bottom, rgba(59, 130, 246, 0.22) 1px, transparent 1px);
       background-size: 36px 36px;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500/40 selection:text-white">
@@ -115,7 +117,7 @@
         </div>
       </div>
 
-      <nav aria-label="Experience steps" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+      <nav aria-label="Experience steps" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
         <div id="stepperContainer" class="flex items-center gap-1.5 w-full"></div>
       </nav>
     </div>
@@ -481,7 +483,7 @@
     function renderStep1Invite() {
       const open = state.curtainOpen;
       return `
-        <div class="relative flex-1 flex items-center justify-center p-6 sm:p-12 overflow-hidden">
+        <div class="relative flex-1 min-h-[480px] flex items-center justify-center p-6 sm:p-12 overflow-hidden">
           <div class="pointer-events-none absolute inset-y-0 left-0 w-1/2 z-20 curtain-panel border-r border-cyan-400/35 ${open ? 'curtain-open-left' : ''}"></div>
           <div class="pointer-events-none absolute inset-y-0 right-0 w-1/2 z-20 curtain-panel border-l border-cyan-400/35 ${open ? 'curtain-open-right' : ''}"></div>
           <div class="relative z-10 max-w-xl w-full text-center space-y-6 rounded-3xl p-7 sm:p-10 bg-[#0a1a38]/90 border border-cyan-400/35 shadow-2xl">
