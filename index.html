@@ -366,8 +366,8 @@
     }
 
     /* Video Player */
-    .clip-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-    .clip-tabs button { flex: 1; padding: 8px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; border: 1px solid rgba(233, 185, 73, 0.6); }
+    .clip-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .clip-tabs button { flex: 1; padding: 8px 6px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; border: 1px solid rgba(233, 185, 73, 0.6); }
     .clip-active { background: linear-gradient(90deg, #ff4fa3, #f5c451); color: #0b0b12; }
     .clip-inactive { background: rgba(46, 20, 130, 0.8); color: var(--gold-1); }
 
@@ -524,7 +524,7 @@
   <div class="pastel-orb orb-2"></div>
   <div class="pastel-orb orb-3"></div>
 
-  <!-- Audio Elements -->
+  <!-- Background Music & Voice Note (upload MP3s to GitHub root folder) -->
   <audio id="bg-audio" src="./song.mp3" loop preload="auto"></audio>
   <audio id="voice-audio" src="./Buji.mp3" preload="auto"></audio>
 
@@ -539,8 +539,9 @@
         <span class="eq-bar"></span>
         <span class="eq-bar"></span>
       </div>
-      <span id="track-label">Our song 🎵</span>
+      <span id="track-label">Our Song 🎵</span>
       <button id="btn-play" class="btn-mini" onclick="toggleMusic()" aria-label="Play or pause">▶</button>
+      <button id="btn-next" class="btn-mini" onclick="nextBgmTrack()" aria-label="Next song" title="Next BGM">⏭</button>
     </div>
   </header>
 
@@ -599,14 +600,15 @@
       </div>
     </section>
 
-    <!-- STEP 4: VIDEO REELS (video.mp4 & video2.mp4) -->
+    <!-- STEP 4: VIDEO REELS (video.mp4, video2.mp4, video3.mp4) -->
     <section id="stage-4" class="stage">
       <div class="royal-card">
         <p class="kicker">Step 4 of 7 • Royal Cinema</p>
         <h2 class="font-serif gold-foil">Our 2026 Video Reels</h2>
         <div class="clip-tabs">
-          <button id="tab-v1" class="clip-active" onclick="switchVideo(0)">🎬 Clip 1 (video.mp4)</button>
-          <button id="tab-v2" class="clip-inactive" onclick="switchVideo(1)">✨ Clip 2 (video2.mp4)</button>
+          <button id="tab-v1" class="clip-active" onclick="switchVideo(0)">🎬 Clip 1</button>
+          <button id="tab-v2" class="clip-inactive" onclick="switchVideo(1)">✨ Clip 2</button>
+          <button id="tab-v3" class="clip-inactive" onclick="switchVideo(2)">🎉 Clip 3</button>
         </div>
         <div class="video-frame">
           <video id="reel-video" src="./video.mp4" controls playsinline preload="metadata"></video>
@@ -682,7 +684,23 @@ Here is to a brighter, happier 2027 together. I am always cheering for you and a
     let slideTimer = null;
     let isMusicPlaying = false;
     let isVoicePlaying = false;
+    let resumeBgmAfterMedia = false;
     let jarIdx = -1;
+    let bgmIdx = 0;
+
+    // Upload these MP3 files to your GitHub root folder
+    const BGM_TRACKS = [
+      { src: './song.mp3', label: 'Our Song 🎵' },
+      { src: './slideshow.mp3', label: 'Memory Song 💕' },
+      { src: './slideshow2.mp3', label: '2027 Vibe ✨' }
+    ];
+
+    // Upload these MP4 files to your GitHub root folder
+    const VIDEOS = [
+      { src: './video.mp4', caption: 'Every second with you feels like magic' },
+      { src: './video2.mp4', caption: 'My favourite chapter is always the one with you ✨' },
+      { src: './video3.mp4', caption: 'Cheers to 2027, my dear Buji 🥂' }
+    ];
 
     const MEMORIES = Array.from({ length: 20 }, (_, i) => ({
       num: i + 1,
@@ -711,10 +729,7 @@ Here is to a brighter, happier 2027 together. I am always cheering for you and a
     }));
 
     const FRAMES = ['frame-ornate', 'frame-hearts', 'frame-moonlit', 'frame-neon'];
-    const VIDEOS = [
-      { src: './video.mp4', caption: 'Every second with you feels like magic' },
-      { src: './video2.mp4', caption: 'My favourite chapter is always the one with you ✨' }
-    ];
+
     const JAR_NOTES = [
       "Your smile instantly makes my toughest days lighter.",
       "Our late-night talks where time completely disappears.",
@@ -755,6 +770,12 @@ Here is to a brighter, happier 2027 together. I am always cheering for you and a
 
     function prevStage() { if (currentStage > 1) goToStage(currentStage - 1); }
 
+    function updateMusicUI() {
+      document.getElementById('music-pill').classList.toggle('music-playing', isMusicPlaying);
+      document.getElementById('btn-play').textContent = isMusicPlaying ? '⏸' : '▶';
+      document.getElementById('track-label').textContent = BGM_TRACKS[bgmIdx].label;
+    }
+
     function startJourney() {
       const bg = document.getElementById('bg-audio');
       bg.play().then(() => {
@@ -764,16 +785,51 @@ Here is to a brighter, happier 2027 together. I am always cheering for you and a
       goToStage(2);
     }
 
-    function updateMusicUI() {
-      document.getElementById('music-pill').classList.toggle('music-playing', isMusicPlaying);
-      document.getElementById('btn-play').textContent = isMusicPlaying ? '⏸' : '▶';
-    }
-
     function toggleMusic() {
       const bg = document.getElementById('bg-audio');
-      if (isMusicPlaying) { bg.pause(); isMusicPlaying = false; }
-      else { bg.play().then(() => { isMusicPlaying = true; updateMusicUI(); }).catch(() => showToast('Upload song.mp3 to GitHub')); }
+      if (isMusicPlaying) {
+        bg.pause();
+        isMusicPlaying = false;
+      } else {
+        bg.play().then(() => {
+          isMusicPlaying = true;
+          updateMusicUI();
+        }).catch(() => showToast('Upload ' + BGM_TRACKS[bgmIdx].src.replace('./', '') + ' to GitHub'));
+      }
       updateMusicUI();
+    }
+
+    function nextBgmTrack() {
+      const bg = document.getElementById('bg-audio');
+      bgmIdx = (bgmIdx + 1) % BGM_TRACKS.length;
+      bg.src = BGM_TRACKS[bgmIdx].src;
+      bg.load();
+      if (isMusicPlaying) {
+        bg.play().catch(() => showToast('Upload ' + BGM_TRACKS[bgmIdx].src.replace('./', '') + ' to GitHub'));
+      }
+      updateMusicUI();
+      showToast('Track: ' + BGM_TRACKS[bgmIdx].label);
+    }
+
+    function pauseBgmForMedia() {
+      const bg = document.getElementById('bg-audio');
+      if (isMusicPlaying && !bg.paused) {
+        resumeBgmAfterMedia = true;
+        bg.pause();
+        isMusicPlaying = false;
+        updateMusicUI();
+      }
+    }
+
+    function resumeBgmAfterMediaStop() {
+      if (resumeBgmAfterMedia) {
+        resumeBgmAfterMedia = false;
+        const bg = document.getElementById('bg-audio');
+        bg.play().then(() => {
+          isMusicPlaying = true;
+          updateMusicUI();
+        }).catch(() => {});
+      }
     }
 
     function turnOnLights() {
@@ -843,6 +899,15 @@ Here is to a brighter, happier 2027 together. I am always cheering for you and a
       document.getElementById('video-caption').textContent = VIDEOS[idx].caption;
       document.getElementById('tab-v1').className = idx === 0 ? 'clip-active' : 'clip-inactive';
       document.getElementById('tab-v2').className = idx === 1 ? 'clip-active' : 'clip-inactive';
+      document.getElementById('tab-v3').className = idx === 2 ? 'clip-active' : 'clip-inactive';
+    }
+
+    // Auto-pause BGM while MP4 plays, resume when paused/ended
+    const reelVideo = document.getElementById('reel-video');
+    if (reelVideo) {
+      reelVideo.addEventListener('play', pauseBgmForMedia);
+      reelVideo.addEventListener('pause', resumeBgmAfterMediaStop);
+      reelVideo.addEventListener('ended', resumeBgmAfterMediaStop);
     }
 
     function pullNote() {
@@ -858,20 +923,30 @@ Here is to a brighter, happier 2027 together. I am always cheering for you and a
       const btn = document.getElementById('btn-voice');
       const status = document.getElementById('voice-status');
       if (isVoicePlaying) {
-        v.pause(); isVoicePlaying = false;
-        l.classList.remove('spin'); r.classList.remove('spin');
-        btn.textContent = '▶'; status.textContent = 'Paused';
+        v.pause();
+        isVoicePlaying = false;
+        l.classList.remove('spin');
+        r.classList.remove('spin');
+        btn.textContent = '▶';
+        status.textContent = 'Paused';
+        resumeBgmAfterMediaStop();
       } else {
+        pauseBgmForMedia();
         v.play().then(() => {
           isVoicePlaying = true;
-          l.classList.add('spin'); r.classList.add('spin');
-          btn.textContent = '⏸'; status.textContent = 'Playing...';
+          l.classList.add('spin');
+          r.classList.add('spin');
+          btn.textContent = '⏸';
+          status.textContent = 'Playing...';
         }).catch(() => showToast('Upload Buji.mp3 to GitHub'));
       }
       v.onended = () => {
         isVoicePlaying = false;
-        l.classList.remove('spin'); r.classList.remove('spin');
-        btn.textContent = '▶'; status.textContent = 'Tap play to replay';
+        l.classList.remove('spin');
+        r.classList.remove('spin');
+        btn.textContent = '▶';
+        status.textContent = 'Tap play to replay';
+        resumeBgmAfterMediaStop();
       };
     }
 
@@ -899,6 +974,7 @@ Here is to a brighter, happier 2027 together. I am always cheering for you and a
     }
 
     renderDots();
+    updateMusicUI();
     startCountdown();
   </script>
 </body>
